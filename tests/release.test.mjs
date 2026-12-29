@@ -24,7 +24,8 @@ test("release shell contains required attribution and provisional-date language"
   assert.match(html, /29 or 30|٢٩ أو ٣٠/);
   assert.doesNotMatch(html, /Ramadan 2027 preview|معاينة رمضان/);
   assert.match(html, /ramadan-london-2027\.netlify\.app/);
-  assert.match(app, /manifest\.webmanifest\?connection-check=/);
+  assert.match(app, /function updateConnectionStatus\(offline = false\)/);
+  assert.match(app, /updateConnectionStatus\(true\)/);
   assert.doesNotMatch(app, /bar\.hidden = navigator\.onLine/);
   assert.doesNotMatch(html, /Lorem ipsum|Coming soon|TODO|FIXME/);
 });

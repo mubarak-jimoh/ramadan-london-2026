@@ -80,7 +80,7 @@ function applyTranslations() {
   if (state.duaHadith) renderDailyDua();
   renderReminders();
   renderInstallButton();
-  void updateConnectionStatus();
+  updateConnectionStatus();
 }
 
 function renderDate() {
@@ -579,19 +579,10 @@ function updateDuaPage(delta = 0, explicitPage = null) {
   updateBookmarkButtons();
 }
 
-async function updateConnectionStatus() {
+function updateConnectionStatus(offline = false) {
   const bar = $("#offlineBar");
   if (!bar) return;
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 3500);
-  try {
-    const response = await fetch(`./manifest.webmanifest?connection-check=${Date.now()}`, { cache: "no-store", signal: controller.signal });
-    bar.hidden = response.ok;
-  } catch {
-    bar.hidden = false;
-  } finally {
-    window.clearTimeout(timeout);
-  }
+  bar.hidden = !offline;
 }
 
 function initNavigation() {
@@ -621,7 +612,7 @@ function initEvents() {
   $("#installButton").addEventListener("click", installApp);
   window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); state.installPrompt = event; renderInstallButton(); });
   window.addEventListener("appinstalled", () => { state.installPrompt = null; renderInstallButton(); showToast(t("installed")); });
-  window.addEventListener("online", () => { void updateConnectionStatus(); showToast(t("onlineNotice")); }); window.addEventListener("offline", () => { void updateConnectionStatus(); });
+  window.addEventListener("online", () => { updateConnectionStatus(false); showToast(t("onlineNotice")); }); window.addEventListener("offline", () => { updateConnectionStatus(true); });
 }
 
 async function init() {
