@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-29T11:27:43.236Z",
+  "policy": "Official content is rendered from source APIs or the official Hisn al-Muslim attachment. No religious text is generated or modified by this app.",
+  "sources": {
+    "quranenc": {
+      "endpoint": "https://quranenc.com/api/v1",
+      "translationKey": "english_saheeh",
+      "translationTitle": "English Translation - Noor International Center",
+      "version": "1.1.2",
+      "lastUpdate": 1750772247,
+      "sample": "2:183"
+    },
+    "hadeethenc": {
+      "endpoint": "https://hadeethenc.com/api/v1",
+      "sampleId": "4560",
+      "languages": [
+        "en",
+        "ar"
+      ],
+      "grade": "Authentic"
+    },
+    "islamhouse": {
+      "endpoint": "https://api3.islamhouse.com/v3",
+      "bookId": 2846907,
+      "titleEnglish": "Hisn Al-Muslim  (Fortress of the Muslim) Supplications from the Qur’an and Sunnah",
+      "titleArabic": "حصن المسلم من أذكار الكتاب والسنة",
+      "attachment": "https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf",
+      "updatedAt": 1794847832
+    }
+  },
+  "issues": []
+}

@@ -1,0 +1,35 @@
+# Ramadan London 2027 release checklist
+
+## Content and dates
+
+- [ ] Run `npm run content:validate` on a fresh network connection.
+- [ ] Review `content-versions.json` and confirm QuranEnc translation version and update timestamp.
+- [ ] Confirm English and Arabic HadeethEnc responses include text, explanation and grade.
+- [ ] Confirm the IslamHouse Hisn al-Muslim record has both locales and a current PDF attachment.
+- [ ] Confirm the provisional Ramadan date notice is still appropriate and update it only after the relevant moon-sighting authority confirms dates.
+- [ ] Report every source issue to `admin@islamhouse.com`; do not silently edit source text.
+
+## Engineering
+
+- [ ] Run `npm run check`, `npm test` and `npm run build`.
+- [ ] Serve with `npm run serve` and verify the production-like HTTP origin.
+- [ ] Test API failures by blocking each provider and verify an explicit unavailable state with no invented content.
+- [ ] Check that bookmarks, tracker, theme and language stay local to the device.
+- [ ] Verify no secrets, API keys, analytics or user identifiers are present in the repository.
+
+## Browser and accessibility QA
+
+- [ ] Test 390px mobile, 768px tablet and desktop layouts.
+- [ ] Test English LTR and Arabic RTL, including Quran/Hadith typography and controls.
+- [ ] Test keyboard focus, buttons, form labels, table caption, iframe title and reduced-motion expectations.
+- [ ] Test navigation anchors, Quran load/search, hadith search/category/detail, bookmark/share, dua page controls and tracker reset.
+- [ ] Check browser console for errors and network failures.
+- [ ] Verify the service worker caches the app shell and the app remains useful offline after one successful load.
+- [ ] Capture fresh screenshots of dashboard, Quran reader, Arabic RTL view and mobile layout.
+
+## Deployment
+
+- [ ] Deploy the repository root to the chosen static host with HTTPS enabled.
+- [ ] Configure SPA/static fallback to `index.html` only if the host requires it.
+- [ ] Smoke-test the deployed URL in a private window.
+- [ ] Keep this feature branch for review; do not merge, force-push or publish without explicit approval.

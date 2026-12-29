@@ -1,272 +1,220 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ramadan 2026 London | Developed by Mubarak Jimoh</title>
-<meta name="description" content="Dynamic Ramadan 2026 website with accurate London mosque prayer times, Hijri date, countdown to Iftar/Suhoor, Duas, Quran verses, Hadith, and premium animations. Developed by Mubarak Jimoh.">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Poppins',sans-serif;background:#0a0a0a;color:white;text-align:center;overflow-x:hidden;}
-header{padding:80px 20px;position:relative;overflow:hidden;}
-h1{font-family:'Cinzel',serif;font-size:3rem;color:#d4af37;letter-spacing:2px;animation:fadeInDown 2s;}
-.subtitle{color:#ccc;margin-top:10px;animation:fadeInDown 2s 0.5s;opacity:0;animation-fill-mode:forwards;}
-#date{margin-top:10px;color:#f4d03f;font-weight:bold;animation:fadeInDown 2s 1s;opacity:0;animation-fill-mode:forwards;}
-@keyframes fadeInDown{0%{opacity:0;transform:translateY(-20px);}100%{opacity:1;transform:translateY(0);}}
-.moon{position:absolute;top:50px;right:10%;width:120px;height:120px;background:#f4d03f;border-radius:50%;box-shadow:0 0 50px #f4d03f;animation:float 6s ease-in-out infinite;}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-.lantern{position:absolute;width:40px;height:60px;background:linear-gradient(#d4af37,#8b6f1f);border-radius:10px;animation:rise 15s linear infinite;opacity:0.6;}
-@keyframes rise{0%{transform:translateY(100vh)}100%{transform:translateY(-150px)}}
-.container{max-width:1100px;margin:auto;padding:20px;}
-.card{background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.4);border-radius:20px;padding:25px;margin:20px;box-shadow:0 0 25px rgba(212,175,55,0.2);transition:0.3s;opacity:0;transform:translateY(20px);}
-.card.visible{opacity:1;transform:translateY(0);transition:all 1s;}
-h2{color:#d4af37;margin-bottom:15px;}
-.prayer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;}
-.prayer{background:rgba(255,255,255,0.07);padding:15px;border-radius:15px;animation:fadeIn 1s;position:relative;}
-.prayer.next::after{content:"Next";position:absolute;top:5px;right:10px;background:#f4d03f;color:#0a0a0a;padding:2px 8px;border-radius:5px;font-size:0.8rem;font-weight:bold;}
-@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
-.countdown{font-size:2rem;color:#f4d03f;margin-top:10px;}
-button{padding:10px 20px;border:none;border-radius:10px;background:#d4af37;font-weight:bold;cursor:pointer;margin-top:10px;}
-footer{margin-top:40px;padding:20px;color:#aaa;font-size:0.9rem;}
-table{width:100%;border-collapse:collapse;margin-top:20px;}
-th,td{border:1px solid rgba(212,175,55,0.3);padding:8px;}
-th{background:#1a1a1a;color:#d4af37;}
-tr:nth-child(even){background:rgba(212,175,55,0.05);}
-tr.today{background:rgba(212,175,55,0.2);}
-select{padding:10px;margin-bottom:15px;border-radius:10px;border:none;font-weight:bold;}
-.scrollable{max-height:300px;overflow-y:auto;text-align:left;}
-.scrollable ul{list-style-type:disc;margin-left:20px;}
-.copy-btn{padding:5px 10px;margin-left:10px;border-radius:5px;background:#f4d03f;color:#0a0a0a;font-weight:bold;cursor:pointer;}
-</style>
-</head>
-<body>
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b3b32" />
+    <meta name="description" content="Ramadan London is a calm, private companion for prayer times, Quran, hadith, duas and daily progress in London." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Ramadan London" />
+    <meta property="og:title" content="Ramadan London 2027" />
+    <meta property="og:description" content="A thoughtful Ramadan companion for London, powered by official Islamic content sources." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://radiant-frangollo-4194fd.netlify.app/" />
+    <meta property="og:image" content="https://radiant-frangollo-4194fd.netlify.app/social-card.svg" />
+    <meta property="og:image:alt" content="Ramadan London 2027 — a source-first Ramadan companion" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ramadan London 2027" />
+    <meta name="twitter:description" content="A thoughtful Ramadan companion for London, powered by official Islamic content sources." />
+    <meta name="twitter:image" content="https://radiant-frangollo-4194fd.netlify.app/social-card.svg" />
+    <link rel="canonical" href="https://radiant-frangollo-4194fd.netlify.app/" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <title>Ramadan London 2027</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header" data-reveal>
+        <a class="brand" href="#dashboard" aria-label="Ramadan London home">
+          <span class="brand-mark" aria-hidden="true">☾</span>
+          <span>
+            <strong>Ramadan London</strong>
+            <small>1448 AH · 2027</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#dashboard" data-nav="dashboard" class="active">Dashboard</a>
+          <a href="#quran" data-nav="quran">Quran</a>
+          <a href="#hadith" data-nav="hadith">Hadith</a>
+          <a href="#duas" data-nav="duas">Duas</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" id="languageButton" type="button" aria-label="Switch language">عربي</button>
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle colour theme">◐</button>
+          <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">☰</button>
+        </div>
+      </header>
 
-<div class="moon"></div>
-<script>
-for(let i=0;i<8;i++){
-let lantern=document.createElement("div");
-lantern.className="lantern";
-lantern.style.left=Math.random()*100+"%";
-lantern.style.animationDuration=(10+Math.random()*10)+"s";
-document.body.appendChild(lantern);
-}
-</script>
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+        <a href="#quran" data-nav="quran">Quran reader</a>
+        <a href="#hadith" data-nav="hadith">Hadith library</a>
+        <a href="#duas" data-nav="duas">Dua library</a>
+      </div>
 
-<header>
-<h1>🌙 Ramadan Kareem</h1>
-<div class="subtitle">London 2026</div>
-<div id="date">Loading Date...</div>
-</header>
+      <div class="offline-bar" id="offlineBar" role="status" aria-live="polite" hidden>
+        <span class="status-dot gold" aria-hidden="true"></span><span data-i18n="offlineNotice">You are offline. Cached content is shown where available.</span>
+      </div>
 
-<div class="container">
+      <main>
+        <section class="hero" id="dashboard" aria-labelledby="heroTitle" data-reveal>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span><span data-i18n="londonPreview">London · Ramadan 2027 preview</span></p>
+            <h1 id="heroTitle"><span data-i18n="welcomeTitle">Make space for what matters.</span><em> رمضان كريم</em></h1>
+            <p class="hero-intro" data-i18n="heroIntro">Prayer times, scripture and small daily intentions — held together in one calm place.</p>
+            <div class="date-lockup">
+              <strong id="gregorianDate">Loading date…</strong>
+              <span id="hijriDate">Loading Hijri date…</span>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="crescent">☾</span>
+            <span class="orbit-star star-one">✦</span>
+            <span class="orbit-star star-two">·</span>
+          </div>
+        </section>
 
-<!-- Mosque Selector -->
-<div class="card">
-<h2>Select Mosque</h2>
-<select id="mosqueSelect" onchange="updateTimes()">
-<option value="lewisham">Lewisham Islamic Centre</option>
-<option value="eastlondon">East London Mosque</option>
-<option value="regentpark">London Central Mosque</option>
-<option value="finsbury">Finsbury Park Mosque</option>
-<option value="abbeymills">Abbey Mills Mosque</option>
-<option value="bricklane">Brick Lane Jamme Masjid</option>
-<option value="maida">Islamic Centre of England</option>
-<option value="croydon">Croydon Mosque</option>
-<option value="walthamstow">Walthamstow Central Mosque</option>
-<option value="harrow">Harrow Central Mosque</option>
-<option value="leytonstone">Leytonstone Mosque</option>
-<option value="whitecity">White City Mosque</option>
-<option value="brixton">Brixton Mosque</option>
-<option value="almanaar">Al-Manaar Muslim Centre</option>
-<option value="newham">Newham Jamia Masjid & Madrassa</option>
-<option value="dulwich">Dulwich Mosque</option>
-<option value="tawhid">Masjid Al-Tawhid</option>
-</select>
-</div>
+        <section class="notice-bar" data-reveal aria-label="Ramadan date notice">
+          <span class="notice-icon">✦</span>
+          <p><strong data-i18n="provisional">Provisional dates</strong> <span data-i18n="provisionalText">The first fast is expected on Monday 8 February 2027. Confirm with your local moon-sighting authority and mosque.</span></p>
+          <a href="https://www.moonsighting.org.uk/" target="_blank" rel="noreferrer" data-i18n="checkAuthority">Check authority ↗</a>
+        </section>
 
-<!-- Prayer Times -->
-<div class="card">
-<h2>Prayer Times</h2>
-<div class="prayer-grid">
-<div class="prayer" id="fajrDiv">Fajr<br><strong id="fajr"></strong></div>
-<div class="prayer" id="dhuhrDiv">Dhuhr<br><strong id="dhuhr"></strong></div>
-<div class="prayer" id="asrDiv">Asr<br><strong id="asr"></strong></div>
-<div class="prayer" id="maghribDiv">Maghrib (Iftar)<br><strong id="maghrib"></strong></div>
-<div class="prayer" id="ishaDiv">Isha<br><strong id="isha"></strong></div>
-</div>
-</div>
+        <section class="countdown-panel" data-reveal aria-labelledby="countdownTitle">
+          <div>
+            <p class="eyebrow"><span class="status-dot gold"></span><span data-i18n="nextMoment">Next moment</span></p>
+            <h2 id="countdownTitle"><span id="countdownLabel">Loading prayer times…</span></h2>
+            <p class="muted" id="countdownSubtext">London time · Europe/London</p>
+          </div>
+          <div class="countdown-clock" id="countdown" aria-live="polite">--:--:--</div>
+          <div class="countdown-meta">
+            <span data-i18n="live">Live</span>
+            <span class="live-pulse" aria-hidden="true"></span>
+          </div>
+        </section>
 
-<!-- Countdown -->
-<div class="card">
-<h2>⏳ Countdown to Next Prayer</h2>
-<div class="countdown" id="countdown"></div>
-</div>
+        <section class="dashboard-grid" aria-label="Ramadan dashboard">
+          <article class="card prayer-card" data-reveal>
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow" data-i18n="prayerTimes">Prayer times</p>
+                <h2 id="prayerDate">London today</h2>
+              </div>
+              <button class="text-button" id="refreshPrayerButton" type="button" data-i18n="refresh">Refresh</button>
+            </div>
+            <div class="method-controls">
+              <label><span data-i18n="calculationMethod">Calculation method</span><select id="prayerMethod" aria-label="Choose prayer time calculation method"></select></label>
+              <a href="https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained" target="_blank" rel="noreferrer" data-i18n="localGuidance">London Unified guidance ↗</a>
+            </div>
+            <div class="method-note"><span class="method-dot"></span><span id="methodNote" data-i18n="methodNote">Muslim World League · London coordinates · Europe/London</span></div>
+            <div class="prayer-list" id="prayerList" aria-live="polite">
+              <div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div>
+            </div>
+            <p class="source-line"><span data-i18n="prayerSource">Calculated by</span> <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noreferrer">AlAdhan API ↗</a></p>
+          </article>
 
-<!-- Ramadan Calendar -->
-<div class="card">
-<h2>📅 Full Ramadan Calendar</h2>
-<table id="calendar">
-<tr><th>Day</th><th>Date</th><th>Fajr</th><th>Maghrib</th></tr>
-</table>
-</div>
+          <article class="card tracker-card" data-reveal>
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow" data-i18n="dailyRhythm">Daily rhythm</p>
+                <h2 data-i18n="keepTrack">Keep track of your day</h2>
+              </div>
+              <span class="progress-ring" id="progressRing" aria-label="0 percent complete"><span id="progressValue">0%</span></span>
+            </div>
+            <p class="muted" data-i18n="privateNote">Saved only on this device. No account required.</p>
+            <div class="habit-list" id="habitList"></div>
+            <button class="secondary-button full-width" id="resetTrackerButton" type="button" data-i18n="resetToday">Reset today</button>
+          </article>
+        </section>
 
-<!-- Duas & Quran -->
-<div class="card">
-<h2>Duas & Quran Verses</h2>
-<p>📿 Duas for Suhoor & Iftar</p>
-<ul>
-<li>اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</li>
-<li>نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ</li>
-<li>SubhanAllah x33, Alhamdulillah x33, Allahu Akbar x34 after prayers</li>
-</ul>
-<p>📖 Quran Verses:</p>
-<ul>
-<li>"O you who believe! Fasting is prescribed for you..." (Al-Baqarah 2:183)</li>
-<li>"So whoever of you sights [the crescent of] the month..." (Al-Baqarah 2:185)</li>
-</ul>
-</div>
+        <section class="content-grid" aria-label="Daily content">
+          <article class="card reflection-card" data-reveal>
+            <div class="card-heading">
+              <div><p class="eyebrow" data-i18n="dailyQuran">Daily Quran</p><h2 id="quranDailyTitle">Loading official verse…</h2></div>
+              <button class="round-button bookmark-button" data-bookmark-type="quran" type="button" aria-label="Bookmark daily Quran verse">♡</button>
+            </div>
+            <div class="arabic-text" id="quranArabic" lang="ar" dir="rtl"></div>
+            <p class="translation-text" id="quranTranslation"></p>
+            <div class="content-footer">
+              <div class="source-line" id="quranSource"></div>
+              <div class="content-actions"><button class="text-button" data-share="quran" type="button" data-i18n="share">Share</button><a class="text-button" href="#quran" data-i18n="openReader">Open reader</a></div>
+            </div>
+          </article>
 
-<!-- Hadith & Daily Duas -->
-<div class="card">
-<h2>📖 Hadith & Daily Duas</h2>
-<div class="scrollable" id="hadithList">
-<ul>
-<li>"Whoever fasts Ramadan with faith and seeking reward, all past sins will be forgiven." (Sahih Bukhari)</li>
-<li>"The best of people are those who are most beneficial to others." (Hadith)</li>
-<li>"Dua is the essence of worship." (Hadith)</li>
-<li>"O Allah! I seek Your forgiveness and guidance." (Daily Dua)</li>
-<li>"Allahumma inni as'aluka al-jannah wa a'udhu bika min an-nar." (Dua for Paradise)</li>
-</ul>
-</div>
-</div>
+          <article class="card hadith-card" data-reveal>
+            <div class="card-heading">
+              <div><p class="eyebrow" data-i18n="dailyHadith">Daily hadith</p><h2 id="hadithDailyTitle">Loading official hadith…</h2></div>
+              <button class="round-button bookmark-button" data-bookmark-type="hadith" type="button" aria-label="Bookmark daily hadith">♡</button>
+            </div>
+            <p class="hadith-text" id="hadithEnglish"></p>
+            <details class="arabic-details"><summary data-i18n="showArabic">Show Arabic</summary><p class="arabic-text compact" id="hadithArabic" lang="ar" dir="rtl"></p></details>
+            <div class="explanation-block"><span class="grade-badge" id="hadithGrade">—</span><p id="hadithExplanation"></p></div>
+            <div class="content-footer">
+              <div class="source-line" id="hadithSource"></div>
+              <div class="content-actions"><button class="text-button" data-share="hadith" type="button" data-i18n="share">Share</button><a class="text-button" href="#hadith" data-i18n="openLibrary">Open library</a></div>
+            </div>
+          </article>
 
-<!-- Tasbeeh Counter -->
-<div class="card">
-<h2>📿 Tasbeeh Counter</h2>
-<h1 id="counter">0</h1>
-<button onclick="increment()">+1</button>
-<button onclick="reset()">Reset</button>
-</div>
+          <article class="card dua-card" data-reveal>
+            <div class="card-heading">
+              <div><p class="eyebrow" data-i18n="dailyDua">Daily duas</p><h2 data-i18n="hisnMuslim">Hisn al-Muslim</h2></div>
+              <button class="round-button bookmark-button" data-bookmark-type="dua" type="button" aria-label="Bookmark daily dua">♡</button>
+            </div>
+            <p class="muted" data-i18n="duaIntro">Read the exact Arabic and English text from the official Hisn al-Muslim publication. Use the page control to move through the collection.</p>
+            <div class="dua-controls"><button class="round-button" id="duaPrevious" type="button" aria-label="Previous dua page">←</button><label class="page-input"><span data-i18n="page">Official page</span><input id="duaPageInput" type="number" min="1" max="159" value="9" inputmode="numeric" /></label><button class="round-button" id="duaNext" type="button" aria-label="Next dua page">→</button></div>
+            <div class="pdf-frame-wrap"><iframe id="duaFrame" title="Official Hisn al-Muslim dua page" loading="lazy"></iframe><div class="pdf-fallback"><span data-i18n="pdfUnavailable">The official PDF viewer is unavailable here.</span> <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer" data-i18n="openOriginal">Open the original page ↗</a></div></div>
+            <div class="content-footer"><div class="source-line"><span data-i18n="source">Source</span>: <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer">IslamHouse.com ↗</a></div><div class="content-actions"><a class="text-button" href="https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf" target="_blank" rel="noreferrer" data-i18n="openPdf">Open PDF ↗</a><button class="text-button" data-share="dua" type="button" data-i18n="shareSource">Share source</button></div></div>
+          </article>
+        </section>
 
-</div>
+        <section class="section-block" id="calendar" data-reveal>
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="ramadanCalendar">Ramadan calendar</p><h2 data-i18n="thirtyDays">Thirty days, one view.</h2></div><span class="calendar-status" id="calendarStatus" data-i18n="loading">Loading…</span></div>
+          <div class="table-wrap"><table><caption class="sr-only">Ramadan 1448 prayer times for London</caption><thead><tr><th data-i18n="day">Day</th><th data-i18n="date">Date</th><th data-i18n="fajr">Fajr</th><th data-i18n="maghrib">Maghrib / Iftar</th><th data-i18n="isha">Isha</th></tr></thead><tbody id="calendarBody"><tr><td colspan="5" class="empty-state" data-i18n="calendarLoading">Loading official London timetable…</td></tr></tbody></table></div>
+          <p class="source-line calendar-source"><span data-i18n="calendarSource">Prayer times calculated with</span> <a href="https://aladhan.com/calculation-methods" target="_blank" rel="noreferrer">Muslim World League (method 3) ↗</a>. <span data-i18n="calendarDisclaimer">Local mosque timetables may differ.</span></p>
+        </section>
 
-<footer>
-Ramadan Kareem London 2026 | Developed by Mubarak Jimoh
-</footer>
+        <section class="library-section" id="quran" data-reveal>
+          <div class="section-heading"><div><p class="eyebrow">QuranEnc.com</p><h2 data-i18n="quranReader">Searchable Quran reader</h2></div><span class="source-chip">Free · official API</span></div>
+          <div class="library-controls"><label><span data-i18n="surah">Surah</span><select id="surahSelect" aria-label="Choose surah"></select></label><label><span data-i18n="translation">Translation</span><select id="translationSelect" aria-label="Choose Quran translation"></select></label><label class="search-field"><span data-i18n="search">Search</span><input id="quranSearch" type="search" placeholder="Search this surah" data-i18n-placeholder="searchSurah" /></label></div>
+          <div class="reader-toolbar"><span id="readerStatus" class="muted" data-i18n="chooseSurah">Choose a surah to load its official text.</span><div class="reader-progress"><span id="readingProgressText">0 / 6,236 ayahs</span><div class="progress-bar"><span id="readingProgressBar"></span></div></div><button class="secondary-button" id="loadSurahButton" type="button" data-i18n="loadSurah">Load surah</button></div>
+          <div class="ayah-list" id="ayahList"><div class="empty-state" data-i18n="readerEmpty">The reader will show official Arabic text and the selected translation here.</div></div>
+          <div class="source-line"><span data-i18n="source">Source</span>: <a href="https://quranenc.com/en/home/api" target="_blank" rel="noreferrer">QuranEnc.com API ↗</a> · <span data-i18n="versionRequired">Translation version is shown with every ayah.</span></div>
+        </section>
 
-<script>
-// --- Dynamic Hijri + Gregorian Date ---
-function updateDate(){
-  const now = new Date();
-  const hijriMonths = ["Muharram","Safar","Rabi’ al-awwal","Rabi’ al-thani","Jumada al-ula","Jumada al-akhirah","Rajab","Sha’ban","Ramadan","Shawwal","Dhul-Qi’dah","Dhul-Hijjah"];
-  const islamicDate = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-  document.getElementById("date").innerText = `Hijri: ${islamicDate} | Gregorian: ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
-}
-updateDate();
-setInterval(updateDate, 60000); // update every minute
+        <section class="section-block saved-section" id="saved" data-reveal>
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="saved">Saved privately</p><h2 data-i18n="bookmarks">Bookmarks & favourites</h2></div><span class="source-chip" data-i18n="onThisDevice">On this device</span></div>
+          <div id="savedItems" class="saved-items"><div class="empty-state" data-i18n="savedEmpty">Your saved Quran verses, hadiths and official sources will appear here.</div></div>
+        </section>
 
-// --- Mosque Prayer Times ---
-const mosqueTimes = {
-"lewisham":{"Fajr":"05:29","Dhuhr":"12:20","Asr":"14:50","Maghrib":"17:24","Isha":"18:53"},
-"eastlondon":{"Fajr":"05:35","Dhuhr":"12:20","Asr":"14:50","Maghrib":"17:25","Isha":"19:30"},
-"regentpark":{"Fajr":"05:28","Dhuhr":"12:19","Asr":"14:49","Maghrib":"17:23","Isha":"18:52"},
-"finsbury":{"Fajr":"05:28","Dhuhr":"12:20","Asr":"14:50","Maghrib":"17:25","Isha":"18:54"},
-"abbeymills":{"Fajr":"05:31","Dhuhr":"12:21","Asr":"14:51","Maghrib":"17:26","Isha":"18:55"},
-"bricklane":{"Fajr":"05:32","Dhuhr":"12:22","Asr":"14:52","Maghrib":"17:27","Isha":"18:56"},
-"maida":{"Fajr":"05:30","Dhuhr":"12:21","Asr":"14:51","Maghrib":"17:26","Isha":"18:55"},
-"croydon":{"Fajr":"05:33","Dhuhr":"12:23","Asr":"14:53","Maghrib":"17:28","Isha":"18:57"},
-"walthamstow":{"Fajr":"05:34","Dhuhr":"12:24","Asr":"14:54","Maghrib":"17:29","Isha":"18:58"},
-"harrow":{"Fajr":"05:35","Dhuhr":"12:25","Asr":"14:55","Maghrib":"17:30","Isha":"18:59"},
-"leytonstone":{"Fajr":"05:36","Dhuhr":"12:26","Asr":"14:56","Maghrib":"17:31","Isha":"19:00"},
-"whitecity":{"Fajr":"05:37","Dhuhr":"12:27","Asr":"14:57","Maghrib":"17:32","Isha":"19:01"},
-"brixton":{"Fajr":"05:38","Dhuhr":"12:28","Asr":"14:58","Maghrib":"17:33","Isha":"19:02"},
-"almanaar":{"Fajr":"05:39","Dhuhr":"12:29","Asr":"14:59","Maghrib":"17:34","Isha":"19:03"},
-"newham":{"Fajr":"05:40","Dhuhr":"12:30","Asr":"15:00","Maghrib":"17:35","Isha":"19:04"},
-"dulwich":{"Fajr":"05:41","Dhuhr":"12:31","Asr":"15:01","Maghrib":"17:36","Isha":"19:05"},
-"tawhid":{"Fajr":"05:42","Dhuhr":"12:32","Asr":"15:02","Maghrib":"17:37","Isha":"19:06"}
-};
+        <section class="library-section" id="hadith" data-reveal>
+          <div class="section-heading"><div><p class="eyebrow">HadeethEnc.com</p><h2 data-i18n="hadithLibrary">Hadith library</h2></div><span class="source-chip">Arabic · English</span></div>
+          <div class="library-controls"><label class="search-field"><span data-i18n="searchHadith">Search hadith</span><input id="hadithSearch" type="search" minlength="3" placeholder="Try: fasting" data-i18n-placeholder="searchHadithPlaceholder" /></label><label><span data-i18n="category">Category</span><select id="hadithCategory"><option value="" data-i18n="allCategories">All categories</option></select></label><button class="secondary-button" id="loadHadithButton" type="button" data-i18n="search">Search</button></div>
+          <div class="hadith-results" id="hadithResults"><div class="empty-state" data-i18n="hadithEmpty">Search the official library or choose a category to begin.</div></div>
+          <div class="source-line"><span data-i18n="source">Source</span>: <a href="https://hadeethenc.com/en/api-docs" target="_blank" rel="noreferrer">HadeethEnc.com API ↗</a>. <span data-i18n="hadithNotice">Original text, explanation and grade are displayed unchanged.</span></div>
+        </section>
 
-function updateTimes(){
-  let mosque=document.getElementById("mosqueSelect").value;
-  document.getElementById("fajr").innerText = mosqueTimes[mosque].Fajr;
-  document.getElementById("dhuhr").innerText = mosqueTimes[mosque].Dhuhr;
-  document.getElementById("asr").innerText = mosqueTimes[mosque].Asr;
-  document.getElementById("maghrib").innerText = mosqueTimes[mosque].Maghrib;
-  document.getElementById("isha").innerText = mosqueTimes[mosque].Isha;
-  highlightNextPrayer(mosque);
-  buildCalendar(mosque);
-}
+        <section class="library-section" id="duas" data-reveal>
+          <div class="section-heading"><div><p class="eyebrow">IslamHouse.com</p><h2 data-i18n="duaLibrary">Dua library</h2></div><span class="source-chip">Hisn al-Muslim</span></div>
+          <div class="dua-library-grid"><div><h3 data-i18n="officialCollection">Official collection</h3><p class="muted" data-i18n="officialCollectionText">Browse the full Hisn al-Muslim publication in Arabic and English. The embedded reader always points to the official IslamHouse attachment; the app does not alter the text.</p><a class="primary-button inline-button" href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer" data-i18n="openIslamHouse">Open on IslamHouse ↗</a></div><div class="dua-library-meta"><span>PDF</span><small>2.21 MB</small><span data-i18n="freeForAll">Free for everyone</span></div></div>
+          <div class="source-line"><span data-i18n="source">Source</span>: <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer">IslamHouse.com · Hisn al-Muslim ↗</a>. <span data-i18n="author">Author: Saeed Bin Ali Bin Wahf Al-Qahtani.</span></div>
+        </section>
+      </main>
 
-function parseTime(str){
-  let [h,m]=str.split(":").map(Number);
-  let now=new Date();
-  let d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m,0);
-  return d;
-}
+      <footer class="site-footer">
+        <div><strong>Ramadan London</strong><p data-i18n="footerText">A private, source-first Ramadan companion for London.</p></div>
+        <div class="footer-links"><a href="CONTENT_ATTRIBUTION.md">Attribution policy</a><a href="README.md">Project notes</a><a href="mailto:admin@islamhouse.com">Report source error</a></div>
+        <p class="footer-note" data-i18n="notEndorsed">Not affiliated with or endorsed by IslamHouse, QuranEnc or HadeethEnc.</p>
+      </footer>
+    </div>
 
-// Countdown + Next Prayer Highlight
-let countdownInterval;
-function highlightNextPrayer(mosque){
-  clearInterval(countdownInterval);
-  function updateCountdown(){
-    const now = new Date();
-    const prayers = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
-    let nextPrayer=null;
-    for(let p of prayers){
-      if(parseTime(mosqueTimes[mosque][p])>now){
-        nextPrayer=p; break;
-      }
-    }
-    if(!nextPrayer) nextPrayer="Fajr"; // next day
-    // Remove previous highlights
-    prayers.forEach(p=>document.getElementById(p.toLowerCase()+"Div").classList.remove("next"));
-    document.getElementById(nextPrayer.toLowerCase()+"Div").classList.add("next");
-    // Countdown
-    let nextTime=parseTime(mosqueTimes[mosque][nextPrayer]);
-    if(nextPrayer=="Fajr" && now>nextTime) nextTime.setDate(nextTime.getDate()+1);
-    let diff=nextTime-now;
-    let hrs=Math.floor(diff/1000/60/60);
-    let mins=Math.floor((diff/1000/60)%60);
-    let secs=Math.floor((diff/1000)%60);
-    document.getElementById("countdown").innerText=`${nextPrayer} in ${hrs}h ${mins}m ${secs}s`;
-  }
-  updateCountdown();
-  countdownInterval=setInterval(updateCountdown,1000);
-}
-
-// Tasbeeh Counter
-let count=0;
-function increment(){count++;document.getElementById("counter").innerText=count;localStorage.setItem("tasbeeh",count);}
-function reset(){count=0;document.getElementById("counter").innerText=count;localStorage.setItem("tasbeeh",count);}
-if(localStorage.getItem("tasbeeh")){count=parseInt(localStorage.getItem("tasbeeh"));document.getElementById("counter").innerText=count;}
-
-// Build Ramadan Calendar
-// Ramadan 2026 began on 18 February. The start can differ by a day
-// depending on the moon sighting your mosque follows.
-const RAMADAN_START = new Date(2026, 1, 18);
-const RAMADAN_DAYS = 30;
-
-function buildCalendar(mosque){
-  const calendar=document.getElementById("calendar");
-  calendar.innerHTML='<tr><th>Day</th><th>Date</th><th>Fajr</th><th>Maghrib</th></tr>';
-  const today=new Date().toDateString();
-  for(let i=0;i<RAMADAN_DAYS;i++){
-    // Adding days to a Date rolls over into March correctly
-    const day=new Date(RAMADAN_START.getFullYear(),RAMADAN_START.getMonth(),RAMADAN_START.getDate()+i);
-    let tr=document.createElement("tr");
-    if(day.toDateString()===today) tr.classList.add("today");
-    tr.innerHTML=`<td>${i+1}</td><td>${day.getDate()}/${day.getMonth()+1}/${day.getFullYear()}</td><td>${mosqueTimes[mosque].Fajr}</td><td>${mosqueTimes[mosque].Maghrib}</td>`;
-    calendar.appendChild(tr);
-  }
-}
-
-// Reveal cards on load
-document.querySelectorAll(".card").forEach((el,i)=>{setTimeout(()=>{el.classList.add("visible");},i*300);});
-
-// Initialize
-updateTimes();
-</script>
-
-</body>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Ramadan London 2027","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"A private, source-first Ramadan companion for London."}
+    </script>
+    <script type="module" src="app.js?v=5"></script>
+  </body>
 </html>

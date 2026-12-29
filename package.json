@@ -1,0 +1,14 @@
+{
+  "name": "ramadan-london-2027",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check api.js && node --check logic.js",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build-check.mjs",
+    "content:validate": "node scripts/validate-content.mjs",
+    "audit": "npm run check && npm test && npm run build && npm run content:validate",
+    "serve": "python3 -m http.server 4173"
+  }
+}

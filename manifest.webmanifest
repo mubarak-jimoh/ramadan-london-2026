@@ -1,0 +1,12 @@
+{
+  "name": "Ramadan London 2027",
+  "short_name": "Ramadan London",
+  "description": "A private, source-first Ramadan companion for London.",
+  "start_url": "./index.html#dashboard",
+  "display": "standalone",
+  "background_color": "#f7f2e8",
+  "theme_color": "#0b3b32",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

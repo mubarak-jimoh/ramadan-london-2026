@@ -1,45 +1,52 @@
-# 🌙 Ramadan London 2026
+# Ramadan London 2027
 
-A single-page companion website for Muslims observing Ramadan in London: prayer times by mosque, countdowns to Suhoor and Iftar, and daily duas.
+Ramadan London is a static progressive web app for London Muslims. It keeps a fast, no-backend deployment model while adding live prayer times, official Islamic content integrations, a Quran reader, verified hadith search, a private activity tracker, offline app-shell caching and a responsive light/dark interface.
 
-**Live site:** https://radiant-frangollo-4194fd.netlify.app
+## What is included
 
-## Why I built this
+- London prayer times from AlAdhan using selectable Muslim World League (method 3) or Moonsighting Committee Worldwide (method 15) calculations, London coordinates and `Europe/London` timezone handling. See [PRAYER_TIMES.md](PRAYER_TIMES.md) for the local mosque comparison and release policy.
+- Provisional Ramadan 1448 dates: expected first fast Monday 8 February 2027, with a 30-day display through Tuesday 9 March. The UI clearly asks users to follow their local moon-sighting authority and mosque.
+- Live countdowns to the next prayer, Suhoor end and Iftar.
+- Full Ramadan timetable generated from official AlAdhan calendar responses, with no hard-coded prayer times.
+- Quran daily ayah and searchable reader from QuranEnc, including the Arabic text, selected English translation, publisher, source and version number.
+- Daily hadith in English and Arabic from HadeethEnc, including explanation, authenticity grade and source attribution. Daily candidates are discovered from the official fasting search endpoint; no hand-authored ID list is used.
+- Hisn al-Muslim official PDF reader with page navigation, direct source/download links and a native-looking library surface. The app does not copy, rewrite or generate dua text because the official API record currently exposes the publication as a PDF attachment rather than structured dua records.
+- Bookmarks, Quran ayah reading progress, habit tracker and preferences stored locally on the device only.
+- Web Share / clipboard sharing with source attribution.
+- Responsive PWA app shell with a service worker for offline access to the interface and locally cached content where available.
 
-During Ramadan I kept switching between different apps and websites to check prayer times, the Hijri date and daily duas. As a Muslim myself, I wanted one simple, clean page with everything in it, made for people in London.
+## Run locally
 
-If it helps even one person stay consistent or feel more connected during Ramadan, that's more than enough.
-
-## Features
-
-- Prayer times for 17 London mosques, chosen from a dropdown
-- The next prayer is highlighted automatically
-- Live countdowns to Suhoor and Iftar
-- Today's Gregorian and Hijri dates
-- A fasting calendar for the month
-- A collection of duas and hadith for daily reflection
-- Dhikr reminders (SubhanAllah, Alhamdulillah, Allahu Akbar)
-- Responsive layout that works on phones
-
-## Tech
-
-- HTML and CSS for the structure and styling
-- JavaScript for the countdowns, mosque selection and calendar
-- `Intl.DateTimeFormat` with the Islamic calendar for the Hijri date
-- No backend. Everything runs in the browser, hosted on Netlify
-
-## Run it
-
-Clone the repo and open `index.html` in a browser:
+The app is static, but use a local HTTP server so the module imports and service worker work correctly:
 
 ```bash
-git clone https://github.com/mubarak-jimoh/ramadan-london-2026.git
+npm run check
+npm test
+npm run build
+npm run content:validate
+npm run serve
 ```
 
-## What I'd improve
+Open <http://localhost:4173>. Opening `index.html` directly still renders the page, but API calls and PWA installation require HTTP(S).
 
-Prayer times are currently stored in the page. The next step is to load them from a prayer times API so they update every day without me editing the code.
+## Deployment
 
----
+Deploy the repository root to any static host such as Netlify, GitHub Pages, Cloudflare Pages or an object-storage website. No secrets or API keys are required by the three content integrations. See [DEPLOYMENT.md](DEPLOYMENT.md) for the release sequence and host settings.
 
-May Allah accept our fasts, prayers and good deeds. Ramadan Mubarak 🌙
+## Content integrity
+
+Religious text is never generated, paraphrased or invented by this app. Quran text and translations are rendered from QuranEnc responses; hadith text, explanation and grade are rendered from HadeethEnc responses; the dua reader points to the official IslamHouse Hisn al-Muslim attachment. See [CONTENT_ATTRIBUTION.md](CONTENT_ATTRIBUTION.md) for the exact attribution policy and reporting path.
+
+Run `npm run content:validate` before each release. It checks the live source endpoints, records the returned Quran translation version and update metadata in `content-versions.json`, and fails if a required field or attachment is missing. Any source error must be reported to `admin@islamhouse.com` before release.
+
+## Release audit
+
+Use `npm run audit` for the full local gate. It checks syntax, unit tests, required release assets, source-attribution markers and the live official content audit. Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the PDF fallback. A staging deploy must be reviewed before any production publish.
+
+## Design and privacy notes
+
+The visual system uses deep emerald, warm cream and restrained gold, with system fonts and no analytics, advertising or account requirement. Personal progress, bookmarks, language and theme preferences stay in local browser storage. API responses are cached locally for practical offline use; no personal data is sent to the content providers by this app.
+
+## Original project
+
+Source repository: <https://github.com/mubarak-jimoh/ramadan-london-2026>
