@@ -1,10 +1,8 @@
-# Ramadan London 2027 growth kit
+# Ramadan London 2027 public growth kit
 
-This folder contains launch materials prepared without changing the live site:
+This public folder documents the privacy boundary and validates the shareable marketing assets. Internal outreach research, contact lists and message drafts are intentionally kept outside the public repository and ignored by Git.
 
-- `analytics/README.md` - privacy and free-plan research plus the exact safe integration checklist.
-- `outreach/london-mosques.csv` - 50 London mosque/community organisations from the Council of Mosques - Tower Hamlets public directory.
-- `outreach/university-islamic-societies.csv` - 20 university-based Islamic society contacts/pages verified from university or students' union sources.
-- `outreach/messages.md` - approval-gated message drafts. Nothing has been sent.
+- `analytics/README.md` - public privacy and release guidance for aggregate pageview analytics.
+- `../marketing/` - free, source-neutral poster and social graphics with the production QR code.
 
-Public contact details are reproduced only when published by the cited source. Empty fields mean the source did not publish that detail; no email or phone number has been inferred.
+No mosque, university society, IslamHouse, QuranEnc or HadeethEnc endorsement is implied by the public assets.

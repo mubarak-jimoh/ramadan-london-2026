@@ -2,6 +2,14 @@
 
 Ramadan London is a static progressive web app for London Muslims. It keeps a fast, no-backend deployment model while adding live prayer times, official Islamic content integrations, a Quran reader, verified hadith search, a private activity tracker, offline app-shell caching and a responsive light/dark interface.
 
+Live site: [ramadanlondon.netlify.app](https://ramadanlondon.netlify.app/)
+
+![Ramadan London Quran reader and Ramadan calendar](artifacts/screenshots/ramadan-2027-confirmed-desktop.png)
+
+![Arabic Quran tafsir in the RTL reader](artifacts/screenshots/ramadan-2027-confirmed-quran-tafsir.png)
+
+![Searchable dhikr and dua library](artifacts/screenshots/ramadan-2027-confirmed-dua-library.png)
+
 ## What is included
 
 - London prayer times from AlAdhan using selectable Muslim World League (method 3) or Moonsighting Committee Worldwide (method 15) calculations, plus a clearly labelled official East London Mosque / London Unified Ramadan 2027 snapshot for 8 February–8 March. London coordinates and `Europe/London` timezone handling are preserved. See [PRAYER_TIMES.md](PRAYER_TIMES.md) for the local mosque policy.
@@ -16,6 +24,12 @@ Ramadan London is a static progressive web app for London Muslims. It keeps a fa
 - Optional local Suhoor, Iftar and Quran reminders using browser notifications, with an explicit limitation that a closed browser may pause them.
 - Responsive PWA app shell with a service worker for offline access to the interface and locally cached content where available.
 - Install prompt support where the browser exposes `beforeinstallprompt`; all core features remain available without registration.
+
+## Architecture
+
+Ramadan London is intentionally a static, client-side PWA with no application server, database or account system. `index.html` provides the accessible shell and metadata; `styles.css` contains the responsive emerald/cream/gold design system; `app.js` coordinates rendering and interaction; `logic.js` contains London timezone, calendar, countdown and progress rules; `api.js` contains documented provider URLs and cache-aware fetches; `sw.js` caches the app shell and successful content responses for practical offline use. Netlify serves the repository root with a restrictive CSP and HTTPS.
+
+The app stores bookmarks, reading progress, language, theme and reminder preferences locally on the user's device. Umami is limited to aggregate pageviews and is not used for religious activity tracking.
 
 ## Run locally
 
@@ -33,7 +47,7 @@ Open <http://localhost:4173>. Opening `index.html` directly still renders the pa
 
 ## Deployment
 
-Deploy the repository root to any static host such as Netlify, GitHub Pages, Cloudflare Pages or an object-storage website. No secrets or API keys are required by the three content integrations. See [DEPLOYMENT.md](DEPLOYMENT.md) for the release sequence and host settings.
+The production deployment is [ramadanlondon.netlify.app](https://ramadanlondon.netlify.app/), backed by the Ramadan London Netlify site. Deploy the repository root to any static host such as Netlify, GitHub Pages, Cloudflare Pages or an object-storage website. No secrets or API keys are required by the three content integrations. See [DEPLOYMENT.md](DEPLOYMENT.md) for the release sequence and host settings.
 
 ## Content integrity
 
@@ -43,7 +57,21 @@ Run `npm run content:validate` before each release. It checks the live Rowwad AP
 
 ## Release audit
 
-Use `npm run audit` for the full local gate. It checks syntax, unit tests, required release assets, source-attribution markers and the live official content audit. Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the PDF fallback. Review the staging deploy before publishing the permanent production site.
+The latest release gate passed with 19 automated tests, syntax checks, the production build, live official-content validation and promotional-asset validation. Run:
+
+```bash
+npm run check
+npm test
+npm run build
+npm run content:validate
+npm run growth:verify
+```
+
+Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the official PDF fallback.
+
+## Public repository boundary
+
+The public repository contains the application, public marketing assets, attribution policy and reproducible release checks. Internal outreach contact lists, outreach drafts and private analytics dashboard details are deliberately excluded from the public portfolio. The production Umami website ID appears in the public HTML because it is a non-secret browser tracker identifier; no dashboard credentials or API tokens are committed.
 
 ## Design and privacy notes
 

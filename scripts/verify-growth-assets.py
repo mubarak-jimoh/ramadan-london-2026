@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Static QA for the promotional kit and outreach tables."""
+"""Static QA for the public promotional kit."""
 
-import csv
 import subprocess
 from pathlib import Path
 
@@ -31,19 +30,7 @@ def main():
     assert "Pages:           1" in pdf_info, pdf_info
     assert "Page size:       595.276 x 841.89 pts (A4)" in pdf_info, pdf_info
 
-    with (ROOT / "growth/outreach/london-mosques.csv").open(newline="", encoding="utf-8") as f:
-        mosque_rows = list(csv.DictReader(f))
-    with (ROOT / "growth/outreach/university-islamic-societies.csv").open(newline="", encoding="utf-8") as f:
-        society_rows = list(csv.DictReader(f))
-    assert len(mosque_rows) == 50, len(mosque_rows)
-    assert len(society_rows) == 20, len(society_rows)
-    assert len({row["organisation"] for row in mosque_rows}) == 50
-    assert len({row["society"] + row["university"] for row in society_rows}) == 20
-    for row in mosque_rows + society_rows:
-        source = row.get("verification_source", "")
-        assert source.startswith("https://"), row
-        assert row.get("verified_on") == "2026-12-29", row
-    print(f"growth assets verified: {len(expected_images)} PNGs, {len(list(MARKETING.glob('*.svg')))} SVGs, 1 PDF proof, {len(mosque_rows)} mosques, {len(society_rows)} societies")
+    print(f"public growth assets verified: {len(expected_images)} PNGs, {len(list(MARKETING.glob('*.svg')))} SVGs, 1 PDF proof")
 
 
 if __name__ == "__main__":

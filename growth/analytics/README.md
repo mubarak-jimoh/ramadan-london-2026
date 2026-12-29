@@ -1,17 +1,12 @@
 # Privacy-friendly analytics
 
-## Active setup
-
-Ramadan London uses Umami Cloud Hobby for aggregate, privacy-friendly pageview reporting.
+Ramadan London uses Umami Cloud Hobby for aggregate, privacy-friendly pageview reporting. The private dashboard is owned and accessed separately by the project owner. This public document intentionally contains no account email, dashboard URL, website identifier, API token or credential.
 
 - Plan: Hobby, free (`$0/month`); no payment details, paid trial or automatic upgrade.
-- Website: `Ramadan London`
 - Production domain: `ramadan-london-2027.netlify.app`
-- Website ID: `9ca52344-152b-4709-a562-f41ecce68d0b`
-- Dashboard: <https://cloud.umami.is/analytics/eu/websites/9ca52344-152b-4709-a562-f41ecce68d0b>
-- Tracker: `https://cloud.umami.is/script.js`
+- Tracker host: `https://cloud.umami.is/script.js`
 
-The Umami dashboard must remain private to the project owner's account. The public site only contains the website ID required for collection; it does not contain dashboard credentials or an API token.
+The website ID is necessarily present in the public HTML because a browser tracker must receive it. It is not a password, dashboard credential or API key.
 
 ## Privacy boundary
 
@@ -25,7 +20,7 @@ Before each release:
 
 1. Confirm the site still uses the free Hobby plan and the dashboard is private.
 2. Run `npm run check`, `npm test`, `npm run build` and `npm run content:validate`.
-3. Verify the generated HTML contains the real website ID and no placeholder ID.
+3. Verify the generated HTML contains the configured website ID and no placeholder ID.
 4. Verify the deployed CSP permits only the documented Umami script and collection hosts.
 5. Open the production URL once, then confirm a pageview appears in the private dashboard. Do not report fabricated counts.
 6. Check browser errors and confirm no custom religious-activity events are present.
