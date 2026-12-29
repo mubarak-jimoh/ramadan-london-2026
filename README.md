@@ -43,7 +43,7 @@ Run `npm run content:validate` before each release. It checks the live Rowwad AP
 
 ## Release audit
 
-Use `npm run audit` for the full local gate. It checks syntax, unit tests, required release assets, source-attribution markers and the live official content audit. Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the PDF fallback. A staging deploy must be reviewed before any production publish.
+Use `npm run audit` for the full local gate. It checks syntax, unit tests, required release assets, source-attribution markers and the live official content audit. Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the PDF fallback. Review the staging deploy before publishing the permanent production site.
 
 ## Design and privacy notes
 

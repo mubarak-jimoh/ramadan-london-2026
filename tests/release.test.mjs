@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
 const netlify = await readFile(new URL("../netlify.toml", import.meta.url), "utf8");
 const manifest = JSON.parse(await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 const versions = JSON.parse(await readFile(new URL("../content-versions.json", import.meta.url), "utf8"));
@@ -21,6 +22,10 @@ test("release shell contains required attribution and provisional-date language"
   assert.match(html, /No account required/);
   assert.match(html, /reminders/i);
   assert.match(html, /29 or 30|٢٩ أو ٣٠/);
+  assert.doesNotMatch(html, /Ramadan 2027 preview|معاينة رمضان/);
+  assert.match(html, /ramadan-london-2027\.netlify\.app/);
+  assert.match(app, /manifest\.webmanifest\?connection-check=/);
+  assert.doesNotMatch(app, /bar\.hidden = navigator\.onLine/);
   assert.doesNotMatch(html, /Lorem ipsum|Coming soon|TODO|FIXME/);
 });
 
