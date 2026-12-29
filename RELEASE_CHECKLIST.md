@@ -8,6 +8,8 @@
 - [ ] Confirm IslamHouse book 39062 (English) and book 2842277 (Arabic) have current official PDF attachments.
 - [ ] Confirm QuranEnc Rowwad English and Al-Yaseer Arabic tafsir versions are current and visible beside every record.
 - [ ] Confirm HadeethEnc category 268 returns English and Arabic records with source attribution, explanation and grade fields where supplied.
+- [ ] Confirm the East London Mosque / London Unified 2027 snapshot still matches the official published page; do not add mosque data without an official source.
+- [ ] Confirm the calendar renders both provisional 29- and 30-day calculated views and clearly disables the unavailable 30-day mosque snapshot.
 - [ ] Confirm the provisional Ramadan date notice is still appropriate and update it only after the relevant moon-sighting authority confirms dates.
 - [ ] Report every source issue to `admin@islamhouse.com`; do not silently edit source text.
 
@@ -17,7 +19,9 @@
 - [ ] Serve with `npm run serve` and verify the production-like HTTP origin.
 - [ ] Test API failures by blocking each provider and verify an explicit unavailable state with no invented content.
 - [ ] Check that bookmarks, tracker, theme and language stay local to the device.
+- [ ] Confirm optional Suhoor, Iftar and Quran notifications require explicit permission and disclose the open-browser limitation.
 - [ ] Verify no secrets, API keys, analytics or user identifiers are present in the repository.
+- [ ] Verify the CSP, safe bookmark links and no-registration core path.
 
 ## Browser and accessibility QA
 
@@ -27,6 +31,7 @@
 - [ ] Test navigation anchors, Quran load/search, hadith search/category/detail, bookmark/share, dua page controls and tracker reset.
 - [ ] Check browser console for errors and network failures.
 - [ ] Verify the service worker caches the app shell and the app remains useful offline after one successful load.
+- [ ] Verify PNG Open Graph/Twitter cards are served from the final public origin and sharing text retains source/version attribution.
 - [ ] Capture fresh screenshots of dashboard, Quran reader, Arabic RTL view and mobile layout.
 
 ## Deployment

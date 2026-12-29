@@ -8,6 +8,11 @@ export const PRAYER_METHODS = [
   { id: 3, name: "Muslim World League", shortName: "MWL", note: "18° Fajr · 17° Isha" },
   { id: 15, name: "Moonsighting Committee Worldwide", shortName: "Moonsighting", note: "AlAdhan method 15" },
 ];
+export const PRAYER_SOURCES = [
+  { id: "calculated-3", type: "calculated", method: 3, name: "Muslim World League", note: "18° Fajr · 17° Isha" },
+  { id: "calculated-15", type: "calculated", method: 15, name: "Moonsighting Committee Worldwide", note: "AlAdhan method 15" },
+  { id: "east-london-unified-2027", type: "official", method: null, name: "East London Mosque · London Unified", note: "Official published timetable · Ramadan 2027" },
+];
 export const DAILY_AYAHS = Array.from({ length: RAMADAN_DAYS }, (_, index) => ({
   surah: 2,
   ayah: 183 + index,
@@ -36,6 +41,10 @@ export function ramadanDates(startKey = RAMADAN_START, days = RAMADAN_DAYS) {
     date.setUTCDate(start.getUTCDate() + index);
     return date.toISOString().slice(0, 10);
   });
+}
+
+export function validRamadanDays(value) {
+  return Number(value) === 29 ? 29 : 30;
 }
 
 export function parsePrayerDate(value) {

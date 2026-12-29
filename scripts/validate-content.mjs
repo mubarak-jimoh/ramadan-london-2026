@@ -1,6 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { EAST_LONDON_SOURCE, EAST_LONDON_TIMETABLE } from "../data/east-london-2027.js";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)));
 const issues = [];
@@ -45,6 +46,9 @@ const islamHouseEn = await check("IslamHouse Hisn al-Muslim English book 39062",
 const islamHouseAr = await check("IslamHouse Hisn al-Muslim Arabic book 2842277", () => getJson("https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/2842277/ar/json"));
 for (const [label, data, locale] of [["English", islamHouseEn, "en"], ["Arabic", islamHouseAr, "ar"]]) if (!data?.attachments?.length || !data?.locales?.includes(locale)) issues.push(`IslamHouse ${label} book: missing locale or official PDF attachment`);
 
+const eastLondonPage = await check("East London Mosque Ramadan 2027 timetable", () => getText(EAST_LONDON_SOURCE.url));
+if (!eastLondonPage?.includes("08/02/2027") || !eastLondonPage?.includes("5:47") || !eastLondonPage?.includes("08/03/2027") || !eastLondonPage?.includes("4:50")) issues.push("East London Mosque timetable: official page no longer contains the published Ramadan 2027 snapshot anchors");
+
 const report = {
   checkedAt: new Date().toISOString(),
   policy: "Official content is rendered from source APIs or official IslamHouse attachments. No religious text is generated, paraphrased or modified by this app.",
@@ -59,6 +63,7 @@ const report = {
     },
     hadeethenc: { endpoint: "https://hadeethenc.com/api/v1", categoryId: 268, categoryUrls: { en: "https://hadeethenc.com/en/browse/category/268", ar: "https://hadeethenc.com/ar/browse/category/268" }, sampleId: "3567", languages: ["en", "ar"], grade: hadithEn?.grade || null },
     islamhouse: { endpoint: "https://api3.islamhouse.com/v3", englishBookId: 39062, arabicBookId: 2842277, titleEnglish: islamHouseEn?.title || null, titleArabic: islamHouseAr?.title || null, attachments: { en: islamHouseEn?.attachments?.[0]?.url || null, ar: islamHouseAr?.attachments?.[0]?.url || null }, attachmentUpdatedAt: { en: islamHouseEn?.attachments?.[0]?.updated_at || null, ar: islamHouseAr?.attachments?.[0]?.updated_at || null }, updatedAt: { en: islamHouseEn?.update_date || null, ar: islamHouseAr?.update_date || null } },
+    prayerTimetable: { source: EAST_LONDON_SOURCE.name, page: EAST_LONDON_SOURCE.url, snapshotDays: EAST_LONDON_TIMETABLE.length, dates: { first: EAST_LONDON_TIMETABLE[0]?.date || null, last: EAST_LONDON_TIMETABLE.at(-1)?.date || null } },
   },
   issues,
 };

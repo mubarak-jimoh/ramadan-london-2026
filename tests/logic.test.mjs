@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dailyAyahForDate, formatCountdown, getNextFastMoment, getNextPrayer, localDateKey, ramadanDates, ramadanDayForDate, safePercentage, readingPercentage, PRAYER_METHODS } from "../logic.js";
+import { dailyAyahForDate, formatCountdown, getNextFastMoment, getNextPrayer, localDateKey, ramadanDates, ramadanDayForDate, safePercentage, readingPercentage, PRAYER_METHODS, PRAYER_SOURCES, validRamadanDays } from "../logic.js";
+import { EAST_LONDON_TIMETABLE, EAST_LONDON_SOURCE, eastLondonEntry } from "../data/east-london-2027.js";
 
 test("Ramadan 2027 calendar is provisional and rolls into March", () => {
   const dates = ramadanDates();
@@ -48,6 +49,20 @@ test("tracker percentage is bounded by its total", () => {
 test("supported prayer methods are explicit and selectable", () => {
   assert.deepEqual(PRAYER_METHODS.map((method) => method.id), [3, 15]);
   assert.equal(PRAYER_METHODS[0].name, "Muslim World League");
+});
+
+test("calendar length supports both provisional 29 and 30 day views", () => {
+  assert.equal(ramadanDates("2027-02-08", validRamadanDays(29)).length, 29);
+  assert.equal(ramadanDates("2027-02-08", validRamadanDays(29)).at(-1), "2027-03-08");
+  assert.equal(ramadanDates("2027-02-08", validRamadanDays(30)).at(-1), "2027-03-09");
+  assert.equal(validRamadanDays(28), 30);
+});
+
+test("official mosque source is a clearly attributed 29-day snapshot", () => {
+  assert.equal(PRAYER_SOURCES.at(-1).id, EAST_LONDON_SOURCE.id);
+  assert.equal(EAST_LONDON_TIMETABLE.length, 29);
+  assert.equal(eastLondonEntry("2027-02-08").timings.Maghrib, "2027-02-08T17:05:00+00:00");
+  assert.equal(eastLondonEntry("2027-03-09"), null);
 });
 
 test("London daylight saving transition remains a London-local date", () => {

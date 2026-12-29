@@ -4,12 +4,13 @@ Ramadan London uses the documented AlAdhan prayer-times API with `city=London`, 
 
 - Muslim World League, method 3 (default; 18° Fajr and 17° Isha).
 - Moonsighting Committee Worldwide, method 15.
+- East London Mosque / London Unified: an optional official 29-day Ramadan 2027 snapshot (8 February–8 March) from the mosque's published timetable. It supplies prayer beginnings for the published Ramadan rows; it does not supply universal jamā'ah times.
 
 These are calculation outputs, not mosque jama'ah times. The application labels Ramadan 2027 dates as provisional and asks users to follow their local moon-sighting authority and mosque.
 
-East London Mosque explains that several London mosques use a London Unified Prayer Timetable, that its Fajr and Isha conventions differ from generic angle calculations, and that local congregational times are mosque-specific. The app links to that explanation so a user can compare the selected calculation with their mosque's published timetable. It does not copy or present third-party estimates as an official mosque timetable.
+East London Mosque says its London Unified suhur and iftar times can be used across the London region, while its jamā'ah times are specific to East London Mosque and other mosques set their own. The app therefore labels the source clearly, does not present jamā'ah times, and keeps the local-mosque guidance visible.
 
-At the 29 December 2026 release audit, the publicly discoverable East London Mosque 2027 PDF was explicitly labelled an approximate calculation rather than an official mosque release. The final release should re-check the mosque's own timetable page after publication and keep the local-mosque guidance link visible.
+The official published snapshot currently covers 29 Ramadan days. The app still offers a separate provisional 30-day calendar view using the selected calculated method, because Ramadan may be 29 or 30 days and the final date depends on moon sighting. The snapshot is rechecked by `npm run content:validate` before release using the official page's date/time anchors; if the page changes, the release gate fails until the snapshot is reviewed.
 
 Sources:
 

@@ -4,8 +4,8 @@ Ramadan London is a static progressive web app for London Muslims. It keeps a fa
 
 ## What is included
 
-- London prayer times from AlAdhan using selectable Muslim World League (method 3) or Moonsighting Committee Worldwide (method 15) calculations, London coordinates and `Europe/London` timezone handling. See [PRAYER_TIMES.md](PRAYER_TIMES.md) for the local mosque comparison and release policy.
-- Provisional Ramadan 1448 dates: expected first fast Monday 8 February 2027, with a 30-day display through Tuesday 9 March. The UI clearly asks users to follow their local moon-sighting authority and mosque.
+- London prayer times from AlAdhan using selectable Muslim World League (method 3) or Moonsighting Committee Worldwide (method 15) calculations, plus a clearly labelled official East London Mosque / London Unified Ramadan 2027 snapshot for 8 February–8 March. London coordinates and `Europe/London` timezone handling are preserved. See [PRAYER_TIMES.md](PRAYER_TIMES.md) for the local mosque policy.
+- Provisional Ramadan 1448 dates: expected first fast Monday 8 February 2027, with user-selectable 29- or 30-day views. The UI clearly asks users to follow their local moon-sighting authority and mosque.
 - Live countdowns to the next prayer, Suhoor end and Iftar.
 - Full Ramadan timetable generated from official AlAdhan calendar responses, with no hard-coded prayer times.
 - Quran daily ayah and searchable reader from QuranEnc, including the original Arabic Quran, Rowwad Translation Center English translation v1.0.22 and the separately labelled Al-Yaseer in At-Tafseer Arabic tafsir v1.0.22.
@@ -13,7 +13,9 @@ Ramadan London is a static progressive web app for London Muslims. It keeps a fa
 - Native searchable daily dhikr and dua library from HadeethEnc category 268, with Arabic/English records, explanations, grades and source attribution. The official Hisn al-Muslim PDFs are also available with language-aware page navigation and direct IslamHouse links; the app does not copy, rewrite or generate the book text because the official records expose PDFs rather than structured book entries.
 - Bookmarks, Quran ayah reading progress, habit tracker and preferences stored locally on the device only.
 - Web Share / clipboard sharing with source attribution.
+- Optional local Suhoor, Iftar and Quran reminders using browser notifications, with an explicit limitation that a closed browser may pause them.
 - Responsive PWA app shell with a service worker for offline access to the interface and locally cached content where available.
+- Install prompt support where the browser exposes `beforeinstallprompt`; all core features remain available without registration.
 
 ## Run locally
 
@@ -27,7 +29,7 @@ npm run content:validate
 npm run serve
 ```
 
-Open <http://localhost:4173>. Opening `index.html` directly still renders the page, but API calls and PWA installation require HTTP(S).
+Open <http://localhost:4173>. Opening `index.html` directly still renders the page, but API calls, offline caching, notifications and PWA installation require HTTP(S).
 
 ## Deployment
 
