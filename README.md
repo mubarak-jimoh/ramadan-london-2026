@@ -8,9 +8,9 @@ Ramadan London is a static progressive web app for London Muslims. It keeps a fa
 - Provisional Ramadan 1448 dates: expected first fast Monday 8 February 2027, with a 30-day display through Tuesday 9 March. The UI clearly asks users to follow their local moon-sighting authority and mosque.
 - Live countdowns to the next prayer, Suhoor end and Iftar.
 - Full Ramadan timetable generated from official AlAdhan calendar responses, with no hard-coded prayer times.
-- Quran daily ayah and searchable reader from QuranEnc, including the Arabic text, selected English translation, publisher, source and version number.
+- Quran daily ayah and searchable reader from QuranEnc, including the original Arabic Quran, Rowwad Translation Center English translation v1.0.22 and the separately labelled Al-Yaseer in At-Tafseer Arabic tafsir v1.0.22.
 - Daily hadith in English and Arabic from HadeethEnc, including explanation, authenticity grade and source attribution. Daily candidates are discovered from the official fasting search endpoint; no hand-authored ID list is used.
-- Hisn al-Muslim official PDF reader with page navigation, direct source/download links and a native-looking library surface. The app does not copy, rewrite or generate dua text because the official API record currently exposes the publication as a PDF attachment rather than structured dua records.
+- Native searchable daily dhikr and dua library from HadeethEnc category 268, with Arabic/English records, explanations, grades and source attribution. The official Hisn al-Muslim PDFs are also available with language-aware page navigation and direct IslamHouse links; the app does not copy, rewrite or generate the book text because the official records expose PDFs rather than structured book entries.
 - Bookmarks, Quran ayah reading progress, habit tracker and preferences stored locally on the device only.
 - Web Share / clipboard sharing with source attribution.
 - Responsive PWA app shell with a service worker for offline access to the interface and locally cached content where available.
@@ -37,7 +37,7 @@ Deploy the repository root to any static host such as Netlify, GitHub Pages, Clo
 
 Religious text is never generated, paraphrased or invented by this app. Quran text and translations are rendered from QuranEnc responses; hadith text, explanation and grade are rendered from HadeethEnc responses; the dua reader points to the official IslamHouse Hisn al-Muslim attachment. See [CONTENT_ATTRIBUTION.md](CONTENT_ATTRIBUTION.md) for the exact attribution policy and reporting path.
 
-Run `npm run content:validate` before each release. It checks the live source endpoints, records the returned Quran translation version and update metadata in `content-versions.json`, and fails if a required field or attachment is missing. Any source error must be reported to `admin@islamhouse.com` before release.
+Run `npm run content:validate` before each release. It checks the live Rowwad API metadata, the Al-Yaseer official edition page and sample API, HadeethEnc category 268 in both languages, and both IslamHouse book records and attachments. It records the actual versions and update metadata in `content-versions.json` and fails if a required field or attachment is missing. Any source error must be reported to `admin@islamhouse.com` before release.
 
 ## Release audit
 

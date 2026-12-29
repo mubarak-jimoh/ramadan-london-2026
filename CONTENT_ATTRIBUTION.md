@@ -7,8 +7,8 @@ Ramadan London is a consumer interface, not a religious authority. It is not aff
 ### Quran translations
 
 - Source: [QuranEnc.com](https://quranenc.com/en/home/api).
-- The app retrieves the selected translation and Arabic ayah text from the QuranEnc API.
-- Every displayed translation includes `QuranEnc.com`, the translation title and the live version number returned by the API.
+- The app retrieves the original Arabic ayah text and the selected official edition from the QuranEnc API: [Rowwad English](https://quranenc.com/en/browse/english_rwwad) and [Al-Yaseer in At-Tafseer](https://quranenc.com/en/browse/arabic_yaseer).
+- The original Arabic Quran, Rowwad English translation and Al-Yaseer Arabic tafsir are labelled as separate content types. Every displayed edition includes `QuranEnc.com`, its exact title and version number.
 - The original response text is not edited. HTML escaping is used only to safely render text in the browser.
 - The selected translation metadata is recorded by `npm run content:validate` in `content-versions.json`.
 
@@ -18,13 +18,15 @@ Ramadan London is a consumer interface, not a religious authority. It is not aff
 - The app retrieves Arabic and English hadith text, explanation and authenticity grade from the API.
 - Every hadith card includes `Source: HadeethEnc.com`.
 - No hadith is generated, paraphrased, or completed if the source request fails. The app shows an unavailable state instead.
+- The daily dhikr and dua experience uses [category 268 in English](https://hadeethenc.com/en/browse/category/268) and [Arabic](https://hadeethenc.com/ar/browse/category/268), with original hadith text, translation, explanation and grade where supplied.
 
 ### Hisn al-Muslim duas
 
-- Source: [IslamHouse.com Hisn al-Muslim record](https://islamhouse.com/en/books/2846907/).
-- The dua panel embeds the official PDF attachment so Arabic and English text remain exactly as published.
-- Every dua panel includes a link back to the original IslamHouse page. The app does not locally rewrite the PDF text.
-- The audited IslamHouse book record exposes the publication as a PDF attachment rather than structured dua records, so the app does not invent a searchable transcription or modify the source document.
+- Source: [IslamHouse.com English Hisn al-Muslim record](https://islamhouse.com/en/books/39062/) and [Arabic record](https://islamhouse.com/ar/books/2842277/).
+- The dua panel embeds the current official PDF attachment for the selected language so the book text remains exactly as published.
+- Every book panel includes the book title and a direct link back to the original IslamHouse publication. The app does not locally rewrite the PDF text.
+- The native searchable library is HadeethEnc category 268. The official Hisn al-Muslim records currently expose PDF attachments rather than structured dua records, so the app does not invent a transcription of the book.
+- All supplied content remains free; the app makes no endorsement, sponsorship or joint-development claim about IslamHouse.
 - The book record, locales and attachment are checked before release by `npm run content:validate`.
 
 ## Free access and sharing

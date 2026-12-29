@@ -5,7 +5,9 @@
 - [ ] Run `npm run content:validate` on a fresh network connection.
 - [ ] Review `content-versions.json` and confirm QuranEnc translation version and update timestamp.
 - [ ] Confirm English and Arabic HadeethEnc responses include text, explanation and grade.
-- [ ] Confirm the IslamHouse Hisn al-Muslim record has both locales and a current PDF attachment.
+- [ ] Confirm IslamHouse book 39062 (English) and book 2842277 (Arabic) have current official PDF attachments.
+- [ ] Confirm QuranEnc Rowwad English and Al-Yaseer Arabic tafsir versions are current and visible beside every record.
+- [ ] Confirm HadeethEnc category 268 returns English and Arabic records with source attribution, explanation and grade fields where supplied.
 - [ ] Confirm the provisional Ramadan date notice is still appropriate and update it only after the relevant moon-sighting authority confirms dates.
 - [ ] Report every source issue to `admin@islamhouse.com`; do not silently edit source text.
 

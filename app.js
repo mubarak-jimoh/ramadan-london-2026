@@ -1,15 +1,15 @@
-import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseDuaPdf } from "./api.js";
-import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage } from "./logic.js";
+import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseBookId, islamHouseBookPageUrl, hadithCategoryUrl, QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY } from "./api.js?v=11";
+import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage } from "./logic.js?v=11";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const today = () => new Date();
 const EXTRA_UI = {
   en: {
-    calculationMethod: "Calculation method", localGuidance: "London Unified guidance ↗", offlineNotice: "You are offline. Cached content is shown where available.", onlineNotice: "Back online.", openPdf: "Open PDF ↗", saved: "Saved privately", bookmarks: "Bookmarks & favourites", onThisDevice: "On this device", savedEmpty: "Your saved Quran verses, hadiths and official sources will appear here.", remove: "Remove", markRead: "Mark read", markUnread: "Mark unread", loadMore: "Load more ayahs", readCount: "ayahs read", noArabic: "Arabic record unavailable from the official source.", localComparison: "Calculation output can differ from a mosque timetable. Follow your local mosque for its published timetable and jama’ah times.", quranProgress: "Quran reading progress"
+    calculationMethod: "Calculation method", localGuidance: "London Unified guidance ↗", offlineNotice: "You are offline. Cached content is shown where available.", onlineNotice: "Back online.", openPdf: "Open PDF ↗", saved: "Saved privately", bookmarks: "Bookmarks & favourites", onThisDevice: "On this device", savedEmpty: "Your saved Quran verses, hadiths and official sources will appear here.", remove: "Remove", markRead: "Mark read", markUnread: "Mark unread", loadMore: "Load more ayahs", readCount: "ayahs read", noArabic: "Arabic record unavailable from the official source.", localComparison: "Calculation output can differ from a mosque timetable. Follow your local mosque for its published timetable and jama’ah times.", quranProgress: "Quran reading progress", quranOriginal: "Original Arabic Quran", quranEnglish: "English translation · Rowwad Translation Center", quranTafsir: "Arabic tafsir · Al-Yaseer in At-Tafseer", localizedRecord: "English record", dailyDhikr: "Daily dhikr & dua hadith", dhikrIntro: "A verified HadeethEnc record from the official dhikr and dua category.", explanation: "Explanation", grade: "Authenticity grade", hisnReaderIntro: "Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.", duaSearch: "Search dhikr and dua", duaSearchPlaceholder: "Try: supplication", duaCategory: "Dhikr & dua", officialBook: "Official Hisn al-Muslim book", sourceError: "Source issue to report: preserve the URL, record ID, language and version before contacting the source team."
   },
   ar: {
-    calculationMethod: "طريقة الحساب", localGuidance: "إرشادات مواقيت لندن ↗", offlineNotice: "أنت غير متصل. سيظهر المحتوى المخزن مؤقتاً إن توفر.", onlineNotice: "عاد الاتصال.", openPdf: "فتح ملف PDF ↗", saved: "المحفوظات الخاصة", bookmarks: "الإشارات والمفضلة", onThisDevice: "على هذا الجهاز", savedEmpty: "ستظهر هنا الآيات والأحاديث والمصادر الرسمية المحفوظة.", remove: "إزالة", markRead: "تحديد كمقروء", markUnread: "تحديد كغير مقروء", loadMore: "تحميل المزيد من الآيات", readCount: "آيات مقروءة", noArabic: "السجل العربي غير متاح من المصدر الرسمي.", localComparison: "قد تختلف نتيجة الحساب عن جدول المسجد. اتبع جدول مسجدك المحلي ومواقيت الجماعة المنشورة.", quranProgress: "تقدم قراءة القرآن"
+    calculationMethod: "طريقة الحساب", localGuidance: "إرشادات مواقيت لندن ↗", offlineNotice: "أنت غير متصل. سيظهر المحتوى المخزن مؤقتاً إن توفر.", onlineNotice: "عاد الاتصال.", openPdf: "فتح PDF ↗", saved: "المحفوظات الخاصة", bookmarks: "الإشارات والمفضلة", onThisDevice: "على هذا الجهاز", savedEmpty: "ستظهر هنا الآيات والأحاديث والمصادر الرسمية المحفوظة.", remove: "إزالة", markRead: "تحديد كمقروء", markUnread: "تحديد كغير مقروء", loadMore: "تحميل المزيد من الآيات", readCount: "آيات مقروءة", noArabic: "السجل العربي غير متاح من المصدر الرسمي.", localComparison: "قد تختلف نتيجة الحساب عن جدول المسجد. اتبع جدول مسجدك المحلي ومواقيت الجماعة المنشورة.", quranProgress: "تقدم قراءة القرآن", quranOriginal: "النص العربي الأصلي للقرآن", quranEnglish: "الترجمة الإنجليزية · مركز رواد الترجمة", quranTafsir: "التفسير العربي · اليسير في التفسير", localizedRecord: "السجل العربي", dailyDhikr: "حديث الذكر والدعاء اليوم", dhikrIntro: "سجل موثق من حديث إنك ضمن التصنيف الرسمي للذكر والدعاء.", explanation: "الشرح", grade: "درجة الحديث", hisnReaderIntro: "اقرأ الكتاب كما نُشر من خلال ملف PDF الرسمي من إسلام هاوس. لا يعيد هذا العارض كتابة المصدر أو إعادة صياغته.", duaSearch: "ابحث في الذكر والدعاء", duaSearchPlaceholder: "جرّب: الدعاء", duaCategory: "الذكر والدعاء", officialBook: "كتاب حصن المسلم الرسمي", sourceError: "للإبلاغ عن خطأ في المصدر: احتفظ بالرابط ومعرف السجل واللغة والإصدار قبل التواصل مع فريق المصدر."
   }
 };
 
@@ -27,11 +27,15 @@ const state = {
   prayer: null,
   calendar: [],
   translations: [],
-  selectedTranslation: "english_saheeh",
+  selectedTranslation: QURAN_ENGLISH_KEY,
   quran: null,
   hadith: null,
   hadithArabic: null,
   hadithCandidates: [],
+  duaCandidates: [],
+  duaHadith: null,
+  duaHadithArabic: null,
+  duaBooks: { en: null, ar: null },
   quranReader: [],
   quranVisibleCount: 60,
   duaPage: 9,
@@ -62,6 +66,12 @@ function applyTranslations() {
   renderPrayerMethods();
   renderBookmarks();
   renderReadingProgress();
+  if (state.quran) {
+    $("#quranArabicLabel").textContent = t("quranOriginal");
+    $("#quranContentLabel").textContent = translationLabel();
+    $("#quranSource").innerHTML = `${escapeHtml(t("source"))}: <a href="https://quranenc.com/en/home/api" target="_blank" rel="noreferrer">QuranEnc.com ↗</a> · ${escapeHtml(state.quran.meta.title)} · v${escapeHtml(state.quran.meta.version || "—")}`;
+  }
+  if (state.duaHadith) renderDailyDua();
   updateConnectionStatus();
 }
 
@@ -143,16 +153,18 @@ function toIsoDate(ddmmyyyy = "") { const [day, month, year] = ddmmyyyy.split("-
 async function loadTranslations() {
   try {
     const result = await fetchJson(quranUrl("translations/list/en?localization=en"), { cacheKey: "quran:translations:en", maxAge: 1000 * 60 * 60 * 24 * 7 });
-    state.translations = result.data.translations || [];
-    if (!state.translations.length) throw new Error("No translations");
-    state.selectedTranslation = state.translations.some((item) => item.key === "english_saheeh") ? "english_saheeh" : state.translations[0].key;
+    const rowwad = (result.data.translations || []).find((item) => item.key === QURAN_ENGLISH_KEY);
+    if (!rowwad) throw new Error("Rowwad translation metadata unavailable");
+    state.translations = [rowwad, { key: QURAN_TAFSIR_KEY, direction: "rtl", language_iso_code: "ar", version: "1.0.22", title: "Al-Yaseer in At-Tafseer", description: "Arabic tafsir", sourcePage: "https://quranenc.com/en/browse/arabic_yaseer" }];
+    state.selectedTranslation = [QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY].includes(state.selectedTranslation) ? state.selectedTranslation : QURAN_ENGLISH_KEY;
     $("#translationSelect").innerHTML = state.translations.map((item) => `<option value="${escapeHtml(item.key)}">${escapeHtml(item.title)} · v${escapeHtml(item.version || "—")}</option>`).join("");
     $("#translationSelect").value = state.selectedTranslation;
     await loadQuranDaily();
   } catch { setError($("#quranArabic"), t("noContent")); $("#quranTranslation").textContent = ""; $("#quranSource").textContent = ""; }
 }
 
-function translationMeta(key = state.selectedTranslation) { return state.translations.find((item) => item.key === key) || { title: "QuranEnc translation", version: "—" }; }
+function translationMeta(key = state.selectedTranslation) { return state.translations.find((item) => item.key === key) || { title: "QuranEnc content", version: "—" }; }
+function translationLabel(key = state.selectedTranslation) { return key === QURAN_TAFSIR_KEY ? t("quranTafsir") : t("quranEnglish"); }
 
 async function loadQuranDaily() {
   const coordinate = dailyAyahForDate(today());
@@ -163,6 +175,8 @@ async function loadQuranDaily() {
     state.quran = { ...verse, coordinate, meta: translationMeta() };
     $("#quranDailyTitle").textContent = `Al-Baqarah · ${coordinate.surah}:${coordinate.ayah}`;
     $("#quranArabic").textContent = verse.arabic_text;
+    $("#quranArabicLabel").textContent = t("quranOriginal");
+    $("#quranContentLabel").textContent = translationLabel();
     $("#quranTranslation").textContent = verse.translation;
     $("#quranSource").innerHTML = `${escapeHtml(t("source"))}: <a href="https://quranenc.com/en/home/api" target="_blank" rel="noreferrer">QuranEnc.com ↗</a> · ${escapeHtml(state.quran.meta.title)} · v${escapeHtml(state.quran.meta.version || "—")}`;
     updateBookmarkButtons();
@@ -195,7 +209,9 @@ function renderAyahs() {
   const rendered = visible.map((verse) => {
     const key = `${$("#surahSelect").value}:${verse.aya}`;
     const read = state.readingProgress.has(key);
-    return `<article class="ayah-row ${read ? "is-read" : ""}" data-ayah-key="${escapeHtml(key)}"><div class="ayah-heading"><span class="ayah-number">${escapeHtml(verse.aya)}</span><button class="text-button mark-ayah-button" type="button">${escapeHtml(read ? t("markUnread") : t("markRead"))}</button></div><p class="arabic-text" lang="ar" dir="rtl">${escapeHtml(verse.arabic_text)}</p><p class="translation-text">${escapeHtml(verse.translation)}</p><p class="ayah-version">${escapeHtml(t("source"))}: QuranEnc.com · ${escapeHtml(translationMeta().title)} · v${escapeHtml(translationMeta().version || "—")}</p></article>`;
+    const contentDir = state.selectedTranslation === QURAN_TAFSIR_KEY ? "rtl" : "ltr";
+    const footnotes = verse.footnotes ? `<p class="content-footnote">${escapeHtml(verse.footnotes)}</p>` : "";
+    return `<article class="ayah-row ${read ? "is-read" : ""}" data-ayah-key="${escapeHtml(key)}"><div class="ayah-heading"><span class="ayah-number">${escapeHtml(verse.aya)}</span><button class="text-button mark-ayah-button" type="button">${escapeHtml(read ? t("markUnread") : t("markRead"))}</button></div><p class="content-label">${escapeHtml(t("quranOriginal"))}</p><p class="arabic-text" lang="ar" dir="rtl">${escapeHtml(verse.arabic_text)}</p><p class="content-label">${escapeHtml(translationLabel())}</p><p class="translation-text" lang="${state.selectedTranslation === QURAN_TAFSIR_KEY ? "ar" : "en"}" dir="${contentDir}">${escapeHtml(verse.translation)}</p>${footnotes}<p class="ayah-version">${escapeHtml(t("source"))}: QuranEnc.com · ${escapeHtml(translationMeta().title)} · v${escapeHtml(translationMeta().version || "—")}</p></article>`;
   }).join("");
   const more = !query && visible.length < items.length ? `<button class="secondary-button load-more-button" type="button">${escapeHtml(t("loadMore"))}</button>` : "";
   $("#ayahList").innerHTML = items.length ? rendered + more : `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
@@ -275,6 +291,99 @@ async function showHadithDetail(card) {
   } catch { setError(card, t("detailError")); }
 }
 
+async function loadDuaBooks() {
+  const entries = await Promise.allSettled(["en", "ar"].map((language) => fetchJson(islamHouseBookUrl(language), { cacheKey: `islamhouse:hisn:${language}:${islamHouseBookId(language)}`, maxAge: 1000 * 60 * 60 * 24 * 7 })));
+  entries.forEach((entry, index) => {
+    if (entry.status === "fulfilled" && entry.value.data?.attachments?.length) state.duaBooks[["en", "ar"][index]] = entry.value.data;
+  });
+  renderDuaBook();
+  updateDuaPage(0);
+}
+
+function activeDuaBook() { return state.duaBooks[state.locale] || state.duaBooks.en || state.duaBooks.ar; }
+
+function renderDuaBook() {
+  const book = activeDuaBook();
+  const attachment = book?.attachments?.[0];
+  const language = state.locale === "ar" && state.duaBooks.ar ? "ar" : "en";
+  const pageUrl = islamHouseBookPageUrl(language);
+  const pageLink = $("#duaBookSource");
+  const pdfLink = $("#duaPdfLink");
+  const collectionLink = $("#duaCollectionLink");
+  const fallbackLink = $("#duaBookSourceFallback");
+  if (pageLink) { pageLink.href = pageUrl; pageLink.textContent = `${book?.title || t("officialBook")} ↗`; }
+  if (pdfLink) { pdfLink.href = attachment?.url || pageUrl; }
+  if (collectionLink) collectionLink.href = pageUrl;
+  if (fallbackLink) fallbackLink.href = pageUrl;
+  const title = $("#hisnBookTitle");
+  if (title) title.textContent = book?.title || t("officialBook");
+  const meta = $("#duaBookMeta");
+  if (meta) meta.textContent = attachment ? `${attachment.extension_type || "PDF"} · ${attachment.size || ""} · ${t("freeForAll")}` : t("noContent");
+  const source = $("#duaBookSourceLine");
+  if (source) source.innerHTML = `${escapeHtml(t("source"))}: <a href="${escapeHtml(pageUrl)}" target="_blank" rel="noreferrer">IslamHouse.com ↗</a>`;
+}
+
+async function duaDetail(id) {
+  const [englishResult, arabicResult] = await Promise.allSettled([
+    fetchJson(hadithUrl(`hadeeths/one/?id=${encodeURIComponent(id)}&language=en`), { cacheKey: `dua-hadith:${id}:en`, maxAge: 1000 * 60 * 60 * 24 * 30 }),
+    fetchJson(hadithUrl(`hadeeths/one/?id=${encodeURIComponent(id)}&language=ar`), { cacheKey: `dua-hadith:${id}:ar`, maxAge: 1000 * 60 * 60 * 24 * 30 }),
+  ]);
+  const english = englishResult.status === "fulfilled" ? englishResult.value.data : null;
+  const arabic = arabicResult.status === "fulfilled" ? arabicResult.value.data : null;
+  if (!english?.hadeeth) throw new Error("English dhikr/dua record unavailable");
+  state.duaHadith = english;
+  state.duaHadithArabic = arabic;
+  renderDailyDua();
+  return { english, arabic };
+}
+
+function renderDailyDua() {
+  const dua = state.duaHadith;
+  if (!dua) return;
+  const localized = state.locale === "ar" && state.duaHadithArabic?.hadeeth ? state.duaHadithArabic : dua;
+  $("#dailyDuaTitle").textContent = localized.title || dua.title;
+  $("#dailyDuaContentLabel").textContent = t("localizedRecord");
+  $("#dailyDuaEnglish").textContent = localized.hadeeth;
+  $("#dailyDuaEnglish").setAttribute("lang", state.locale === "ar" ? "ar" : "en");
+  $("#dailyDuaEnglish").setAttribute("dir", state.locale === "ar" ? "rtl" : "ltr");
+  $("#dailyDuaArabic").textContent = state.duaHadithArabic?.hadeeth || dua.hadeeth_ar || t("noArabic");
+  $("#dailyDuaGrade").textContent = localized.grade || dua.grade || "—";
+  $("#dailyDuaExplanation").textContent = localized.explanation || dua.explanation || "";
+  $("#dailyDuaSource").innerHTML = `${escapeHtml(t("source"))}: <a href="${escapeHtml(`https://hadeethenc.com/${state.locale}/home`)}" target="_blank" rel="noreferrer">HadeethEnc.com ↗</a> · ${escapeHtml(localized.attribution || localized.grade || "")}`;
+  updateBookmarkButtons();
+}
+
+function renderDuaResults(items = state.duaCandidates) {
+  const results = $("#duaResults");
+  if (!results) return;
+  const query = $("#duaSearch")?.value.trim().toLowerCase() || "";
+  const filtered = items.filter((item) => !query || `${item.title} ${item.hadith_text || ""}`.toLowerCase().includes(query));
+  results.innerHTML = filtered.length ? filtered.map((item) => `<article class="hadith-result dua-result" data-id="${escapeHtml(item.id)}"><h3>${escapeHtml(item.title)}</h3><div class="result-actions"><span class="source-line">${escapeHtml(t("source"))}: HadeethEnc.com</span><button class="text-button dua-detail-button" type="button">${escapeHtml(t("showMore"))}</button></div></article>`).join("") : `<div class="empty-state">${escapeHtml(t("noMatches"))}</div>`;
+}
+
+async function loadDuaLibrary() {
+  const results = $("#duaResults");
+  if (results) results.innerHTML = `<div class="loading-state">${escapeHtml(t("loadingContent"))}</div>`;
+  try {
+    const response = await fetchJson(hadithUrl(`hadeeths/list/?language=${state.locale}&category_id=268&page=1&per_page=50`), { cacheKey: `dua-hadith:list:${state.locale}:268`, maxAge: 1000 * 60 * 60 * 24 });
+    state.duaCandidates = response.data?.data || [];
+    if ($("#duaRecordCount")) $("#duaRecordCount").textContent = String(response.data?.meta?.total_items || state.duaCandidates.length || "—");
+    if (!state.duaCandidates.length) throw new Error("No official dhikr/dua records");
+    const daily = state.duaCandidates[(currentDay() - 1) % state.duaCandidates.length];
+    await duaDetail(daily.id);
+    renderDuaResults();
+  } catch { if (results) setError(results, t("noContent")); setError($("#dailyDuaEnglish"), t("noContent")); }
+}
+
+async function showDuaDetail(card) {
+  const id = card.dataset.id;
+  card.innerHTML = `<div class="loading-state">${escapeHtml(t("loadingContent"))}</div>`;
+  try {
+    const { english, arabic } = await duaDetail(id);
+    card.innerHTML = `<h3>${escapeHtml(english.title)}</h3><p class="hadith-text">${escapeHtml(english.hadeeth)}</p><details class="arabic-details" open><summary>${escapeHtml(t("showArabic"))}</summary><p class="arabic-text compact" lang="ar" dir="rtl">${escapeHtml(arabic?.hadeeth || english.hadeeth_ar || t("noArabic"))}</p></details><div class="explanation-block"><span class="grade-badge">${escapeHtml(english.grade || "—")}</span><p>${escapeHtml(english.explanation || "")}</p></div><div class="result-actions"><span class="source-line">${escapeHtml(t("source"))}: <a href="https://hadeethenc.com/${state.locale}/home" target="_blank" rel="noreferrer">HadeethEnc.com ↗</a></span><button class="text-button dua-back-button" type="button">${escapeHtml(t("back"))}</button></div>`;
+  } catch { setError(card, t("detailError")); }
+}
+
 function renderHabits() {
   const labels = state.locale === "ar" ? ["الفجر", "الظهر", "العصر", "المغرب", "العشاء", "قراءة القرآن"] : ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha", "Quran reading"];
   const key = `ramadan-london:habits:${localDateKey()}`;
@@ -310,9 +419,10 @@ function toggleAyahRead(key) {
 }
 
 function bookmarkPayload(type) {
-  if (type === "quran" && state.quran) return { id: `quran:${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`, type, title: `Quran ${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`, detail: state.quran.translation, source: "QuranEnc.com", href: "https://quranenc.com/en/home/api" };
+  if (type === "quran" && state.quran) return { id: `quran:${state.quran.meta.key}:${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`, type, title: `Quran ${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`, detail: `${state.quran.translation}\n${state.quran.meta.title} · v${state.quran.meta.version || "—"}`, source: "QuranEnc.com", href: state.quran.meta.sourcePage || "https://quranenc.com/en/home/api" };
   if (type === "hadith" && state.hadith) return { id: `hadith:${state.hadith.id || state.hadith.title}`, type, title: state.hadith.title, detail: state.hadith.hadeeth, source: "HadeethEnc.com", href: "https://hadeethenc.com/en/home" };
-  if (type === "dua") return { id: `dua:${state.duaPage}`, type, title: `Hisn al-Muslim · page ${state.duaPage}`, detail: "Official IslamHouse publication", source: "IslamHouse.com", href: "https://islamhouse.com/en/books/2846907/" };
+  if (type === "dua" && state.duaHadith) return { id: `dua-hadith:${state.duaHadith.id}`, type, title: state.duaHadith.title, detail: `${state.duaHadith.hadeeth}\n${state.duaHadith.explanation || ""}\nGrade: ${state.duaHadith.grade || "—"}`, source: "HadeethEnc.com", href: hadithCategoryUrl(state.locale) };
+  if (type === "hisn") { const book = activeDuaBook(); return book ? { id: `hisn:${state.locale}:${state.duaPage}`, type, title: `${book.title} · page ${state.duaPage}`, detail: t("hisnReaderIntro"), source: "IslamHouse.com", href: islamHouseBookPageUrl(state.locale) } : null; }
   return null;
 }
 
@@ -344,19 +454,21 @@ function toggleBookmark(type) {
 
 async function shareContent(type) {
   let title = "Ramadan London 2027"; let text = "";
-  if (type === "quran" && state.quran) { title = `Quran ${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`; text = `${state.quran.arabic_text}\n\n${state.quran.translation}\n\nSource: QuranEnc.com · ${state.quran.meta.title} · version ${state.quran.meta.version || "—"}`; }
+  if (type === "quran" && state.quran) { title = `Quran ${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`; text = `Original Arabic Quran:\n${state.quran.arabic_text}\n\n${translationLabel()}:\n${state.quran.translation}\n\nSource: QuranEnc.com · ${state.quran.meta.title} · version ${state.quran.meta.version || "—"}`; }
   if (type === "hadith" && state.hadith) { title = state.hadith.title; text = `${state.hadith.hadeeth}\n\n${state.hadith.explanation || ""}\n\nGrade: ${state.hadith.grade || "—"}\nSource: HadeethEnc.com`; }
-  if (type === "dua") { title = "Hisn al-Muslim"; text = `Hisn al-Muslim (Fortress of the Muslim) · official page ${state.duaPage}\nSource: IslamHouse.com · https://islamhouse.com/en/books/2846907/`; }
+  if (type === "dua" && state.duaHadith) { title = state.duaHadith.title; text = `${state.duaHadith.hadeeth}\n\n${state.duaHadith.explanation || ""}\n\nGrade: ${state.duaHadith.grade || "—"}\nSource: HadeethEnc.com · ${hadithCategoryUrl(state.locale)}`; }
+  if (type === "hisn") { const book = activeDuaBook(); title = book?.title || "Hisn al-Muslim"; text = `${book?.title || "Hisn al-Muslim"} · official page ${state.duaPage}\nSource: IslamHouse.com · ${islamHouseBookPageUrl(state.locale)}`; }
   if (!text) return showToast(t("noContent"));
   try { if (navigator.share) { await navigator.share({ title, text }); showToast(t("shared")); } else if (navigator.clipboard) { await navigator.clipboard.writeText(text); showToast(t("copied")); } else showToast(t("shareUnavailable")); } catch { /* User cancelled the share sheet. */ }
 }
 
 function updateDuaPage(delta = 0, explicitPage = null) {
   const page = explicitPage === null ? state.duaPage + delta : Number(explicitPage);
-  state.duaPage = Math.min(159, Math.max(1, Number.isFinite(page) ? page : 1));
+  state.duaPage = Math.min(999, Math.max(1, Number.isFinite(page) ? page : 1));
   const input = $("#duaPageInput");
   if (input) input.value = String(state.duaPage);
-  $("#duaFrame").src = `${islamHouseDuaPdf}#page=${state.duaPage}`;
+  const attachment = activeDuaBook()?.attachments?.[0];
+  if ($("#duaFrame") && attachment?.url) $("#duaFrame").src = `${attachment.url}#page=${state.duaPage}`;
   updateBookmarkButtons();
 }
 
@@ -374,7 +486,7 @@ function initNavigation() {
 }
 
 function initEvents() {
-  $("#languageButton").addEventListener("click", async () => { state.locale = state.locale === "en" ? "ar" : "en"; localStorage.setItem("ramadan-london:locale", state.locale); applyTranslations(); await Promise.all([loadDailyHadith(), loadHadithCategories()]); });
+  $("#languageButton").addEventListener("click", async () => { state.locale = state.locale === "en" ? "ar" : "en"; localStorage.setItem("ramadan-london:locale", state.locale); const duaSearch = $("#duaSearch"); if (duaSearch) duaSearch.value = ""; applyTranslations(); renderDuaBook(); updateDuaPage(0); await Promise.all([loadDailyHadith(), loadHadithCategories(), loadDuaLibrary()]); });
   $("#themeButton").addEventListener("click", () => { state.theme = state.theme === "dark" ? "light" : "dark"; localStorage.setItem("ramadan-london:theme", state.theme); applyTranslations(); });
   $("#refreshPrayerButton").addEventListener("click", () => loadPrayer(localDateKey()));
   $("#prayerMethod").addEventListener("change", async (event) => { state.prayerMethod = Number(event.target.value); localStorage.setItem("ramadan-london:prayer-method", String(state.prayerMethod)); renderPrayerMethods(); await Promise.all([loadPrayer(), loadCalendar()]); });
@@ -387,14 +499,14 @@ function initEvents() {
   $("#loadSurahButton").addEventListener("click", loadSurah); $("#translationSelect").addEventListener("change", async (event) => { state.selectedTranslation = event.target.value; await loadQuranDaily(); await loadSurah(); }); $("#quranSearch").addEventListener("input", renderAyahs);
   $("#ayahList").addEventListener("click", (event) => { if (event.target.closest(".load-more-button")) { state.quranVisibleCount += 60; renderAyahs(); return; } const button = event.target.closest(".mark-ayah-button"); if (button) toggleAyahRead(button.closest(".ayah-row").dataset.ayahKey); });
   $("#loadHadithButton").addEventListener("click", searchHadith); $("#hadithSearch").addEventListener("keydown", (event) => { if (event.key === "Enter") searchHadith(); }); $("#hadithResults").addEventListener("click", (event) => { const button = event.target.closest(".hadith-detail-button"); if (button) showHadithDetail(button.closest(".hadith-result")); if (event.target.closest(".hadith-back-button")) searchHadith(); });
+  $("#duaSearch").addEventListener("input", () => renderDuaResults()); $("#duaResults").addEventListener("click", (event) => { const button = event.target.closest(".dua-detail-button"); if (button) showDuaDetail(button.closest(".dua-result")); if (event.target.closest(".dua-back-button")) renderDuaResults(); });
   window.addEventListener("online", () => { updateConnectionStatus(); showToast(t("onlineNotice")); }); window.addEventListener("offline", updateConnectionStatus);
 }
 
 async function init() {
-  applyTranslations(); renderDate(); populateSurahs(); updateDuaPage(0); initNavigation(); initEvents(); updateBookmarkButtons();
+  applyTranslations(); renderDate(); populateSurahs(); initNavigation(); initEvents(); updateBookmarkButtons();
   state.countdownTimer = setInterval(() => { renderDate(); updateCountdown(); }, 1000);
-  await Promise.all([loadPrayer(), loadCalendar(), loadTranslations(), loadDailyHadith(), loadHadithCategories()]);
-  try { const info = await fetchJson(islamHouseBookUrl(state.locale), { cacheKey: `islamhouse:hisn:${state.locale}`, maxAge: 1000 * 60 * 60 * 24 * 7 }); if (!info.data?.attachments?.length) throw new Error("Book has no attachment"); } catch { /* The visible source link remains available if metadata is temporarily offline. */ }
+  await Promise.all([loadPrayer(), loadCalendar(), loadTranslations(), loadDailyHadith(), loadHadithCategories(), loadDuaBooks(), loadDuaLibrary()]);
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 

@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="icon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=11" />
     <title>Ramadan London 2027</title>
   </head>
   <body>
@@ -137,7 +137,9 @@
               <div><p class="eyebrow" data-i18n="dailyQuran">Daily Quran</p><h2 id="quranDailyTitle">Loading official verse…</h2></div>
               <button class="round-button bookmark-button" data-bookmark-type="quran" type="button" aria-label="Bookmark daily Quran verse">♡</button>
             </div>
+            <p class="content-label" id="quranArabicLabel" data-i18n="quranOriginal">Original Arabic Quran</p>
             <div class="arabic-text" id="quranArabic" lang="ar" dir="rtl"></div>
+            <p class="content-label" id="quranContentLabel" data-i18n="quranEnglish">English translation · Rowwad Translation Center</p>
             <p class="translation-text" id="quranTranslation"></p>
             <div class="content-footer">
               <div class="source-line" id="quranSource"></div>
@@ -161,13 +163,15 @@
 
           <article class="card dua-card" data-reveal>
             <div class="card-heading">
-              <div><p class="eyebrow" data-i18n="dailyDua">Daily duas</p><h2 data-i18n="hisnMuslim">Hisn al-Muslim</h2></div>
+              <div><p class="eyebrow" data-i18n="dailyDhikr">Daily dhikr & dua hadith</p><h2 id="dailyDuaTitle">Loading official record…</h2></div>
               <button class="round-button bookmark-button" data-bookmark-type="dua" type="button" aria-label="Bookmark daily dua">♡</button>
             </div>
-            <p class="muted" data-i18n="duaIntro">Read the exact Arabic and English text from the official Hisn al-Muslim publication. Use the page control to move through the collection.</p>
-            <div class="dua-controls"><button class="round-button" id="duaPrevious" type="button" aria-label="Previous dua page">←</button><label class="page-input"><span data-i18n="page">Official page</span><input id="duaPageInput" type="number" min="1" max="159" value="9" inputmode="numeric" /></label><button class="round-button" id="duaNext" type="button" aria-label="Next dua page">→</button></div>
-            <div class="pdf-frame-wrap"><iframe id="duaFrame" title="Official Hisn al-Muslim dua page" loading="lazy"></iframe><div class="pdf-fallback"><span data-i18n="pdfUnavailable">The official PDF viewer is unavailable here.</span> <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer" data-i18n="openOriginal">Open the original page ↗</a></div></div>
-            <div class="content-footer"><div class="source-line"><span data-i18n="source">Source</span>: <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer">IslamHouse.com ↗</a></div><div class="content-actions"><a class="text-button" href="https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf" target="_blank" rel="noreferrer" data-i18n="openPdf">Open PDF ↗</a><button class="text-button" data-share="dua" type="button" data-i18n="shareSource">Share source</button></div></div>
+            <p class="muted" data-i18n="dhikrIntro">A verified HadeethEnc record from the official dhikr and dua category.</p>
+            <p class="content-label" id="dailyDuaContentLabel" data-i18n="localizedRecord">English record</p><p class="hadith-text" id="dailyDuaEnglish" lang="en" dir="ltr"></p>
+            <details class="arabic-details" open><summary data-i18n="showArabic">Show Arabic</summary><p class="arabic-text compact" id="dailyDuaArabic" lang="ar" dir="rtl"></p></details>
+            <div class="explanation-block"><span class="grade-badge" id="dailyDuaGrade">—</span><p><strong data-i18n="explanation">Explanation</strong><br /><span id="dailyDuaExplanation"></span></p></div>
+            <div class="content-footer"><div class="source-line" id="dailyDuaSource"></div><div class="content-actions"><button class="text-button" data-share="dua" type="button" data-i18n="share">Share</button><a class="text-button" href="#duas" data-i18n="openLibrary">Open library</a></div></div>
+            <div class="official-book-panel"><div class="card-heading"><div><p class="eyebrow" data-i18n="officialBook">Official Hisn al-Muslim book</p><h3 id="hisnBookTitle">Loading official book…</h3></div><button class="round-button bookmark-button" data-bookmark-type="hisn" type="button" aria-label="Bookmark official Hisn al-Muslim book">♡</button></div><p class="muted" data-i18n="hisnReaderIntro">Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.</p><div class="dua-controls"><button class="round-button" id="duaPrevious" type="button" aria-label="Previous dua page">←</button><label class="page-input"><span data-i18n="page">Official page</span><input id="duaPageInput" type="number" min="1" max="999" value="1" inputmode="numeric" /></label><button class="round-button" id="duaNext" type="button" aria-label="Next dua page">→</button></div><div class="pdf-frame-wrap"><iframe id="duaFrame" title="Official Hisn al-Muslim dua page" loading="lazy"></iframe><div class="pdf-fallback"><span data-i18n="pdfUnavailable">The official PDF viewer is unavailable here.</span> <a id="duaBookSourceFallback" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openOriginal">Open the original page ↗</a></div></div><div class="content-footer"><div class="source-line" id="duaBookSourceLine"><span data-i18n="source">Source</span>: <a id="duaBookSource" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer">IslamHouse.com ↗</a></div><div class="content-actions"><a class="text-button" id="duaPdfLink" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openPdf">Open PDF ↗</a><button class="text-button" data-share="hisn" type="button" data-i18n="shareSource">Share source</button></div></div></div>
           </article>
         </section>
 
@@ -199,8 +203,11 @@
 
         <section class="library-section" id="duas" data-reveal>
           <div class="section-heading"><div><p class="eyebrow">IslamHouse.com</p><h2 data-i18n="duaLibrary">Dua library</h2></div><span class="source-chip">Hisn al-Muslim</span></div>
-          <div class="dua-library-grid"><div><h3 data-i18n="officialCollection">Official collection</h3><p class="muted" data-i18n="officialCollectionText">Browse the full Hisn al-Muslim publication in Arabic and English. The embedded reader always points to the official IslamHouse attachment; the app does not alter the text.</p><a class="primary-button inline-button" href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer" data-i18n="openIslamHouse">Open on IslamHouse ↗</a></div><div class="dua-library-meta"><span>PDF</span><small>2.21 MB</small><span data-i18n="freeForAll">Free for everyone</span></div></div>
-          <div class="source-line"><span data-i18n="source">Source</span>: <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noreferrer">IslamHouse.com · Hisn al-Muslim ↗</a>. <span data-i18n="author">Author: Saeed Bin Ali Bin Wahf Al-Qahtani.</span></div>
+          <div class="dua-library-grid"><div><h3 data-i18n="duaCategory">Dhikr & dua</h3><p class="muted" data-i18n="dhikrIntro">A verified HadeethEnc record from the official dhikr and dua category.</p><a class="primary-button inline-button" href="https://hadeethenc.com/en/browse/category/268" target="_blank" rel="noreferrer">Open HadeethEnc category ↗</a></div><div class="dua-library-meta"><span id="duaRecordCount">—</span><small>official records</small><span data-i18n="freeForAll">Free for everyone</span></div></div>
+          <div class="library-controls dua-library-controls"><label class="search-field"><span data-i18n="duaSearch">Search dhikr and dua</span><input id="duaSearch" type="search" placeholder="Try: supplication" data-i18n-placeholder="duaSearchPlaceholder" /></label></div>
+          <div class="hadith-results" id="duaResults"><div class="loading-state" data-i18n="loadingContent">Loading official content…</div></div>
+          <div class="dua-library-grid official-collection-grid"><div><h3 data-i18n="officialCollection">Official collection</h3><p class="muted" data-i18n="officialCollectionText">Browse the full Hisn al-Muslim publication in Arabic and English. The embedded reader always points to the official IslamHouse attachment; the app does not alter the text.</p><a class="primary-button inline-button" id="duaCollectionLink" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openIslamHouse">Open on IslamHouse ↗</a></div><div class="dua-library-meta"><strong id="duaBookMeta">PDF · Free for everyone</strong><span data-i18n="freeForAll">Free for everyone</span></div></div>
+          <div class="source-line"><span data-i18n="source">Source</span>: <a href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer">IslamHouse.com · Hisn al-Muslim ↗</a> · <a href="https://islamhouse.com/ar/books/2842277/" target="_blank" rel="noreferrer">العربية ↗</a>. <span data-i18n="author">Author: Saeed Bin Ali Bin Wahf Al-Qahtani.</span></div>
         </section>
       </main>
 
@@ -215,6 +222,6 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebApplication","name":"Ramadan London 2027","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"A private, source-first Ramadan companion for London."}
     </script>
-    <script type="module" src="app.js?v=5"></script>
+    <script type="module" src="app.js?v=11"></script>
   </body>
 </html>

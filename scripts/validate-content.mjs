@@ -9,33 +9,58 @@ async function getJson(url) {
   if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
   return response.json();
 }
+async function getText(url) {
+  const response = await fetch(url, { headers: { Accept: "text/html" } });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  return response.text();
+}
 async function check(label, fn) {
   try { return await fn(); } catch (error) { issues.push(`${label}: ${error.message}`); return null; }
 }
+function pageVersion(html) { return html?.match(/Version[\s\S]{0,160}?V?([0-9]+(?:\.[0-9]+)+)/i)?.[1] || null; }
+function pageTitle(html) { return html?.match(/<h1[^>]*>\s*([^<]+?)\s*<\/h1>/i)?.[1]?.trim() || null; }
 
-const quranTranslations = await check("QuranEnc translations", () => getJson("https://quranenc.com/api/v1/translations/list/en?localization=en"));
-const englishSaheeh = quranTranslations?.translations?.find((item) => item.key === "english_saheeh");
-if (!englishSaheeh) issues.push("QuranEnc translations: english_saheeh was not returned");
-const quranSample = await check("QuranEnc sample ayah", () => getJson("https://quranenc.com/api/v1/translation/aya/english_saheeh/2/183"));
-if (!quranSample?.result?.arabic_text || !quranSample?.result?.translation) issues.push("QuranEnc sample ayah: missing Arabic or translation text");
+const quranList = await check("QuranEnc available translations", () => getJson("https://quranenc.com/api/v1/translations/list/en?localization=en"));
+const englishRowwad = quranList?.translations?.find((item) => item.key === "english_rwwad");
+if (!englishRowwad) issues.push("QuranEnc translations: english_rwwad was not returned by the supported metadata endpoint");
+const quranRowwadSample = await check("QuranEnc Rowwad sample ayah", () => getJson("https://quranenc.com/api/v1/translation/aya/english_rwwad/2/183"));
+if (!quranRowwadSample?.result?.arabic_text || !quranRowwadSample?.result?.translation) issues.push("QuranEnc Rowwad sample: missing Arabic or translation text");
 
-const hadithEn = await check("HadeethEnc English hadith", () => getJson("https://hadeethenc.com/api/v1/hadeeths/one/?id=4560&language=en"));
-const hadithAr = await check("HadeethEnc Arabic hadith", () => getJson("https://hadeethenc.com/api/v1/hadeeths/one/?id=4560&language=ar"));
-for (const [label, data] of [["English", hadithEn], ["Arabic", hadithAr]]) if (!data?.hadeeth || !data?.grade || !data?.explanation) issues.push(`HadeethEnc ${label} hadith: missing required fields`);
+const yaseerPage = await check("QuranEnc Al-Yaseer edition page", () => getText("https://quranenc.com/en/browse/arabic_yaseer"));
+const yaseerVersion = pageVersion(yaseerPage);
+if (!yaseerPage?.includes("Al-Yaseer in At-Tafseer")) issues.push("QuranEnc Al-Yaseer page: official title was not found");
+if (!yaseerVersion) issues.push("QuranEnc Al-Yaseer page: version number was not found");
+const quranYaseerSample = await check("QuranEnc Al-Yaseer sample ayah", () => getJson("https://quranenc.com/api/v1/translation/aya/arabic_yaseer/2/183"));
+if (!quranYaseerSample?.result?.arabic_text || !quranYaseerSample?.result?.translation) issues.push("QuranEnc Al-Yaseer sample: missing original Arabic or tafsir text");
 
-const islamHouseEn = await check("IslamHouse Hisn al-Muslim English", () => getJson("https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/2846907/en/json"));
-const islamHouseAr = await check("IslamHouse Hisn al-Muslim Arabic", () => getJson("https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/2846907/ar/json"));
-for (const [label, data] of [["English", islamHouseEn], ["Arabic", islamHouseAr]]) if (!data?.attachments?.length || !data?.locales?.includes(label === "English" ? "en" : "ar")) issues.push(`IslamHouse ${label} book: missing locale or attachment`);
+const duaCategoryEn = await check("HadeethEnc dhikr and dua English category", () => getJson("https://hadeethenc.com/api/v1/hadeeths/list/?language=en&category_id=268&page=1&per_page=50"));
+const duaCategoryAr = await check("HadeethEnc dhikr and dua Arabic category", () => getJson("https://hadeethenc.com/api/v1/hadeeths/list/?language=ar&category_id=268&page=1&per_page=50"));
+if (!duaCategoryEn?.data?.length) issues.push("HadeethEnc English category 268: no records returned");
+if (!duaCategoryAr?.data?.length) issues.push("HadeethEnc Arabic category 268: no records returned");
+const hadithEn = await check("HadeethEnc English dhikr and dua detail", () => getJson("https://hadeethenc.com/api/v1/hadeeths/one/?id=3567&language=en"));
+const hadithAr = await check("HadeethEnc Arabic dhikr and dua detail", () => getJson("https://hadeethenc.com/api/v1/hadeeths/one/?id=3567&language=ar"));
+for (const [label, data] of [["English", hadithEn], ["Arabic", hadithAr]]) if (!data?.hadeeth || !data?.grade || !data?.explanation) issues.push(`HadeethEnc ${label} dhikr/dua detail: missing hadith, grade or explanation`);
+
+const islamHouseEn = await check("IslamHouse Hisn al-Muslim English book 39062", () => getJson("https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/39062/en/json"));
+const islamHouseAr = await check("IslamHouse Hisn al-Muslim Arabic book 2842277", () => getJson("https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/2842277/ar/json"));
+for (const [label, data, locale] of [["English", islamHouseEn, "en"], ["Arabic", islamHouseAr, "ar"]]) if (!data?.attachments?.length || !data?.locales?.includes(locale)) issues.push(`IslamHouse ${label} book: missing locale or official PDF attachment`);
 
 const report = {
   checkedAt: new Date().toISOString(),
-  policy: "Official content is rendered from source APIs or the official Hisn al-Muslim attachment. No religious text is generated or modified by this app.",
+  policy: "Official content is rendered from source APIs or official IslamHouse attachments. No religious text is generated, paraphrased or modified by this app.",
   sources: {
-    quranenc: { endpoint: "https://quranenc.com/api/v1", translationKey: englishSaheeh?.key || null, translationTitle: englishSaheeh?.title || null, version: englishSaheeh?.version || null, lastUpdate: englishSaheeh?.last_update || null, sample: "2:183" },
-    hadeethenc: { endpoint: "https://hadeethenc.com/api/v1", sampleId: "4560", languages: ["en", "ar"], grade: hadithEn?.grade || null },
-    islamhouse: { endpoint: "https://api3.islamhouse.com/v3", bookId: 2846907, titleEnglish: islamHouseEn?.title || null, titleArabic: islamHouseAr?.title || null, attachment: islamHouseEn?.attachments?.[0]?.url || null, updatedAt: islamHouseEn?.update_date || null },
+    quranenc: {
+      endpoint: "https://quranenc.com/api/v1",
+      editions: {
+        englishRowwad: { key: englishRowwad?.key || "english_rwwad", title: englishRowwad?.title || null, version: englishRowwad?.version || null, lastUpdate: englishRowwad?.last_update || null, page: "https://quranenc.com/en/browse/english_rwwad" },
+        arabicYaseer: { key: "arabic_yaseer", title: pageTitle(yaseerPage) || "Al-Yaseer in At-Tafseer", version: yaseerVersion, page: "https://quranenc.com/en/browse/arabic_yaseer", contentType: "Arabic tafsir" },
+      },
+      sample: "2:183",
+    },
+    hadeethenc: { endpoint: "https://hadeethenc.com/api/v1", categoryId: 268, categoryUrls: { en: "https://hadeethenc.com/en/browse/category/268", ar: "https://hadeethenc.com/ar/browse/category/268" }, sampleId: "3567", languages: ["en", "ar"], grade: hadithEn?.grade || null },
+    islamhouse: { endpoint: "https://api3.islamhouse.com/v3", englishBookId: 39062, arabicBookId: 2842277, titleEnglish: islamHouseEn?.title || null, titleArabic: islamHouseAr?.title || null, attachments: { en: islamHouseEn?.attachments?.[0]?.url || null, ar: islamHouseAr?.attachments?.[0]?.url || null }, attachmentUpdatedAt: { en: islamHouseEn?.attachments?.[0]?.updated_at || null, ar: islamHouseAr?.attachments?.[0]?.updated_at || null }, updatedAt: { en: islamHouseEn?.update_date || null, ar: islamHouseAr?.update_date || null } },
   },
   issues,
 };
 await writeFile(join(root, "content-versions.json"), `${JSON.stringify(report, null, 2)}\n`);
-if (issues.length) { console.error("Content audit failed:"); issues.forEach((issue) => console.error(`- ${issue}`)); console.error("Report source issues to admin@islamhouse.com before release."); process.exitCode = 1; } else { console.log(`Content audit passed at ${report.checkedAt}; QuranEnc v${englishSaheeh.version}.`); }
+if (issues.length) { console.error("Content audit failed:"); issues.forEach((issue) => console.error(`- ${issue}`)); console.error("Record source issues and report them to admin@islamhouse.com before release."); process.exitCode = 1; } else { console.log(`Content audit passed at ${report.checkedAt}; QuranEnc Rowwad v${englishRowwad.version}; Al-Yaseer v${yaseerVersion}; HadeethEnc category 268 verified.`); }

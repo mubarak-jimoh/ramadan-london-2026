@@ -1,31 +1,59 @@
 {
-  "checkedAt": "2026-12-29T11:27:43.236Z",
-  "policy": "Official content is rendered from source APIs or the official Hisn al-Muslim attachment. No religious text is generated or modified by this app.",
+  "checkedAt": "2026-12-29T18:36:15.297Z",
+  "policy": "Official content is rendered from source APIs or official IslamHouse attachments. No religious text is generated, paraphrased or modified by this app.",
   "sources": {
     "quranenc": {
       "endpoint": "https://quranenc.com/api/v1",
-      "translationKey": "english_saheeh",
-      "translationTitle": "English Translation - Noor International Center",
-      "version": "1.1.2",
-      "lastUpdate": 1750772247,
+      "editions": {
+        "englishRowwad": {
+          "key": "english_rwwad",
+          "title": "English Translation - Rowwad Translation Center",
+          "version": "1.0.22",
+          "lastUpdate": 1796818402,
+          "page": "https://quranenc.com/en/browse/english_rwwad"
+        },
+        "arabicYaseer": {
+          "key": "arabic_yaseer",
+          "title": "Al-Yaseer in At-Tafseer",
+          "version": "1.0.22",
+          "page": "https://quranenc.com/en/browse/arabic_yaseer",
+          "contentType": "Arabic tafsir"
+        }
+      },
       "sample": "2:183"
     },
     "hadeethenc": {
       "endpoint": "https://hadeethenc.com/api/v1",
-      "sampleId": "4560",
+      "categoryId": 268,
+      "categoryUrls": {
+        "en": "https://hadeethenc.com/en/browse/category/268",
+        "ar": "https://hadeethenc.com/ar/browse/category/268"
+      },
+      "sampleId": "3567",
       "languages": [
         "en",
         "ar"
       ],
-      "grade": "Authentic"
+      "grade": "Hasan"
     },
     "islamhouse": {
       "endpoint": "https://api3.islamhouse.com/v3",
-      "bookId": 2846907,
-      "titleEnglish": "Hisn Al-Muslim  (Fortress of the Muslim) Supplications from the Qur’an and Sunnah",
+      "englishBookId": 39062,
+      "arabicBookId": 2842277,
+      "titleEnglish": "Fortification of the Muslim through Remembrance and Supplication from the Quran and Sunnah",
       "titleArabic": "حصن المسلم من أذكار الكتاب والسنة",
-      "attachment": "https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf",
-      "updatedAt": 1794847832
+      "attachments": {
+        "en": "https://d1.islamhouse.com/data/en/ih_books/single/en-fortress-of-the-muslim.pdf",
+        "ar": "https://d1.islamhouse.com/data/ar/ih_books/single/risala_ar-hisnul_muslim-5.pdf"
+      },
+      "attachmentUpdatedAt": {
+        "en": 1790693169,
+        "ar": 1794847832
+      },
+      "updatedAt": {
+        "en": null,
+        "ar": 1794847832
+      }
     }
   },
   "issues": []

@@ -52,10 +52,14 @@ function readAnyCache(key) {
 
 export const quranUrl = (path) => `https://quranenc.com/api/v1/${path}`;
 export const hadithUrl = (path) => `https://hadeethenc.com/api/v1/${path}`;
+export const QURAN_ENGLISH_KEY = "english_rwwad";
+export const QURAN_TAFSIR_KEY = "arabic_yaseer";
 export const prayerUrl = (date, method = 3) => {
   const [year, month, day] = date.split("-");
   return `https://api.aladhan.com/v1/timingsByCity/${day}-${month}-${year}?city=London&country=United%20Kingdom&method=${method}&school=0&timezonestring=Europe%2FLondon&iso8601=true`;
 };
 export const calendarUrl = (year, month, method = 3) => `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=London&country=United%20Kingdom&method=${method}&school=0&timezonestring=Europe%2FLondon&iso8601=true`;
-export const islamHouseBookUrl = (language) => `https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/2846907/${language}/json`;
-export const islamHouseDuaPdf = "https://d1.islamhouse.com/data/en/ih_books/single/risala_en_hisnulmuslim.pdf";
+export const islamHouseBookId = (language) => language === "ar" ? 2842277 : 39062;
+export const islamHouseBookUrl = (language, bookId = islamHouseBookId(language)) => `https://api3.islamhouse.com/v3/paV29H2gm56kvLP/main/get-item/${bookId}/${language}/json`;
+export const islamHouseBookPageUrl = (language, bookId = islamHouseBookId(language)) => `https://islamhouse.com/${language}/books/${bookId}/`;
+export const hadithCategoryUrl = (language, categoryId = 268) => `https://hadeethenc.com/${language}/browse/category/${categoryId}`;
