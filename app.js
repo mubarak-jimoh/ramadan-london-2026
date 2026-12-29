@@ -1,6 +1,6 @@
-import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseBookId, islamHouseBookPageUrl, hadithCategoryUrl, QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY } from "./api.js?v=13";
-import { EAST_LONDON_SOURCE, EAST_LONDON_TIMETABLE, eastLondonEntry } from "./data/east-london-2027.js?v=13";
-import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, PRAYER_SOURCES, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage, validRamadanDays } from "./logic.js?v=13";
+import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseBookId, islamHouseBookPageUrl, hadithCategoryUrl, QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY } from "./api.js?v=14";
+import { EAST_LONDON_SOURCE, EAST_LONDON_TIMETABLE, eastLondonEntry } from "./data/east-london-2027.js?v=14";
+import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, PRAYER_SOURCES, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage, validRamadanDays } from "./logic.js?v=14";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
