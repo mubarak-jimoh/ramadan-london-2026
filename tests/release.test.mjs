@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const styles = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 const netlify = await readFile(new URL("../netlify.toml", import.meta.url), "utf8");
 const manifest = JSON.parse(await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
 const versions = JSON.parse(await readFile(new URL("../content-versions.json", import.meta.url), "utf8"));
@@ -27,6 +28,7 @@ test("release shell contains required attribution and provisional-date language"
   assert.match(app, /function updateConnectionStatus\(offline = false\)/);
   assert.match(app, /updateConnectionStatus\(true\)/);
   assert.doesNotMatch(app, /bar\.hidden = navigator\.onLine/);
+  assert.match(styles, /\.offline-bar\[hidden\]\s*\{\s*display:\s*none/);
   assert.doesNotMatch(html, /Lorem ipsum|Coming soon|TODO|FIXME/);
 });
 
