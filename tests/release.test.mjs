@@ -26,9 +26,11 @@ test("release shell contains required attribution and provisional-date language"
   assert.match(html, /29 or 30|٢٩ أو ٣٠/);
   assert.doesNotMatch(html, /Ramadan 2027 preview|معاينة رمضان/);
   assert.match(html, /ramadan-london-2027\.netlify\.app/);
-  assert.match(app, /function updateConnectionStatus\(offline = false\)/);
+  assert.match(app, /function updateConnectionStatus\(offline = null\)/);
   assert.match(app, /ramadan:cache-fallback/);
   assert.match(app, /updateConnectionStatus\(true\)/);
+  assert.match(app, /ramadan:cache-fallback.*!navigator\.onLine/);
+  assert.match(app, /offline.*updateConnectionStatus\(true\)/);
   assert.match(api, /ramadan:cache-fallback/);
   assert.doesNotMatch(app, /bar\.hidden = navigator\.onLine/);
   assert.match(styles, /\.offline-bar\[hidden\]\s*\{\s*display:\s*none/);
@@ -39,6 +41,18 @@ test("PWA manifest is free, standalone and installable", () => {
   assert.equal(manifest.display, "standalone");
   assert.equal(manifest.icons[0].src, "icon.svg");
   assert.equal(manifest.offers, undefined);
+});
+
+test("Umami integration is real, production-scoped and aggregate-only", () => {
+  assert.match(html, /src="https:\/\/cloud\.umami\.is\/script\.js"/);
+  assert.match(html, /data-website-id="9ca52344-152b-4709-a562-f41ecce68d0b"/);
+  assert.match(html, /data-domains="ramadan-london-2027\.netlify\.app"/);
+  assert.match(html, /data-exclude-search="true"/);
+  assert.match(html, /data-exclude-hash="true"/);
+  assert.doesNotMatch(html, /YOUR_WEBSITE_ID|G-[A-Z0-9]+/);
+  assert.match(netlify, /https:\/\/cloud\.umami\.is/);
+  assert.match(netlify, /https:\/\/gateway\.umami\.is/);
+  assert.doesNotMatch(app, /track\(|identify\(|data-website-id/);
 });
 
 test("content audit report has all three official sources and no recorded issues", () => {

@@ -1,47 +1,37 @@
-# Privacy-friendly analytics setup
+# Privacy-friendly analytics
 
-## Recommendation: Umami Cloud Hobby
+## Active setup
 
-The recommended provider is Umami Cloud Hobby. Its current published free plan is `$0/month`, one website, up to 100,000 events per month and six months of retention. Umami states that it does not use cookies, does not collect personal data and does not track users across websites. The dashboard includes pageviews, visits/estimated unique visitors, referrers, device/browser breakdowns and growth over time.
+Ramadan London uses Umami Cloud Hobby for aggregate, privacy-friendly pageview reporting.
 
-This is suitable for Ramadan London because the website is a single static site with no accounts. The implementation must use pageviews only. It must not send Quran reading history, bookmarks, prayer preferences, reminder settings, content IDs, query text, personal identifiers or custom religious-activity events.
+- Plan: Hobby, free (`$0/month`); no payment details, paid trial or automatic upgrade.
+- Website: `Ramadan London`
+- Production domain: `ramadan-london-2027.netlify.app`
+- Website ID: `9ca52344-152b-4709-a562-f41ecce68d0b`
+- Dashboard: <https://cloud.umami.is/analytics/eu/websites/9ca52344-152b-4709-a562-f41ecce68d0b>
+- Tracker: `https://cloud.umami.is/script.js`
 
-## Safe setup checklist
+The Umami dashboard must remain private to the project owner's account. The public site only contains the website ID required for collection; it does not contain dashboard credentials or an API token.
 
-1. Create a free Umami Cloud Hobby account at <https://cloud.umami.is/signup> using the project owner's email. Do not select Pro or Business and do not enter payment details.
-2. Add one website with the production hostname `ramadanlondon.netlify.app`.
-3. Copy the generated website ID and tracking code from the website settings.
-4. Add the single tracking script to `index.html` with `data-domains="ramadanlondon.netlify.app,ramadan-london-2027.netlify.app"` so development and redirect traffic are not mixed accidentally. Keep `data-auto-track` enabled and do not add custom events.
-5. Update the production CSP `script-src` and `connect-src` only for the exact Umami host shown in the generated code, then deploy a staging copy and verify one pageview in the private dashboard.
-6. Set a dashboard password and keep the dashboard URL private. Do not publish a public share link.
-7. Confirm the free-plan event counter before any promotion. Umami says Hobby collection pauses at the limit rather than automatically billing or upgrading.
+## Privacy boundary
 
-## Ready-to-paste tracker shape
+The integration is intentionally pageview-only. It does not add custom events and does not send Quran reading history, bookmarks, prayer preferences, reminder settings, content IDs, query text, personal identifiers or religious activity. Search and URL hash values are excluded from pageview collection. Personal progress, bookmarks, language, theme and reminder preferences remain in local browser storage.
 
-Replace `YOUR_WEBSITE_ID` only after the owner's account has created the site. This snippet is intentionally not installed in production yet because a made-up ID would silently lose analytics and a third-party account cannot be created safely without the owner's approval.
+The tracker is scoped to the production hostname so local development and unrelated domains are not recorded. Umami's own service terms and current plan limits remain the source of truth; recheck them before each release. If the free plan reaches its monthly event limit, collection may pause until the next cycle. Do not upgrade or add payment details without explicit owner approval.
 
-```html
-<script defer
-  src="https://cloud.umami.is/script.js"
-  data-website-id="YOUR_WEBSITE_ID"
-  data-domains="ramadanlondon.netlify.app,ramadan-london-2027.netlify.app"></script>
-```
+## Release verification
 
-## Why not Netlify Analytics, Plausible or Google Analytics?
+Before each release:
 
-- Netlify Analytics is not part of the free static hosting plan.
-- Plausible's hosted product is a trial/paid product, so it conflicts with the no-spend requirement.
-- Google Analytics is not the best fit for this project's privacy boundary and would require a more invasive configuration.
+1. Confirm the site still uses the free Hobby plan and the dashboard is private.
+2. Run `npm run check`, `npm test`, `npm run build` and `npm run content:validate`.
+3. Verify the generated HTML contains the real website ID and no placeholder ID.
+4. Verify the deployed CSP permits only the documented Umami script and collection hosts.
+5. Open the production URL once, then confirm a pageview appears in the private dashboard. Do not report fabricated counts.
+6. Check browser errors and confirm no custom religious-activity events are present.
 
-## Release validation
+Official references:
 
-- Open the production site in a private browser window and confirm the Umami script loads without console errors.
-- Confirm the dashboard records a pageview but no custom events.
-- Confirm `localStorage` contains no analytics identifier and that no analytics cookie is set.
-- Confirm no URL query, hash, Quran text, hadith text, dua text or user preference is sent in analytics requests.
-- Confirm the dashboard shows only aggregate traffic, referrers and device categories.
-- Recheck the published free-plan limits before each release; do not upgrade automatically.
-
-## Current status
-
-Research and the production-safe integration specification are complete. Actual dashboard access is approval-gated because it requires creating a third-party account and receiving/entering a site ID. No analytics script has been inserted into the live website, so existing users remain unaffected and no fabricated counts are shown.
+- <https://umami.is/pricing>
+- <https://docs.umami.is/docs/tracker-configuration>
+- <https://docs.umami.is/docs/collect-data>

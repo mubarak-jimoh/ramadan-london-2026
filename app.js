@@ -579,10 +579,11 @@ function updateDuaPage(delta = 0, explicitPage = null) {
   updateBookmarkButtons();
 }
 
-function updateConnectionStatus(offline = false) {
+function updateConnectionStatus(offline = null) {
   const bar = $("#offlineBar");
   if (!bar) return;
-  bar.hidden = !offline;
+  const isOffline = offline === null ? !navigator.onLine : offline;
+  bar.hidden = !isOffline;
 }
 
 function initNavigation() {
@@ -612,8 +613,8 @@ function initEvents() {
   $("#installButton").addEventListener("click", installApp);
   window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); state.installPrompt = event; renderInstallButton(); });
   window.addEventListener("appinstalled", () => { state.installPrompt = null; renderInstallButton(); showToast(t("installed")); });
-  window.addEventListener("ramadan:cache-fallback", () => updateConnectionStatus(true));
-  window.addEventListener("online", () => { updateConnectionStatus(false); showToast(t("onlineNotice")); }); window.addEventListener("offline", () => { updateConnectionStatus(false); });
+  window.addEventListener("ramadan:cache-fallback", () => updateConnectionStatus(!navigator.onLine));
+  window.addEventListener("online", () => { updateConnectionStatus(false); showToast(t("onlineNotice")); }); window.addEventListener("offline", () => { updateConnectionStatus(true); });
 }
 
 async function init() {

@@ -20,7 +20,7 @@
 - [ ] Test API failures by blocking each provider and verify an explicit unavailable state with no invented content.
 - [ ] Check that bookmarks, tracker, theme and language stay local to the device.
 - [ ] Confirm optional Suhoor, Iftar and Quran notifications require explicit permission and disclose the open-browser limitation.
-- [ ] Verify no secrets, API keys, analytics or user identifiers are present in the repository.
+- [ ] Verify no secrets, API keys or user identifiers are present in the repository; analytics must remain the documented aggregate pageview integration only.
 - [ ] Verify the CSP, safe bookmark links and no-registration core path.
 
 ## Browser and accessibility QA

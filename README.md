@@ -47,7 +47,7 @@ Use `npm run audit` for the full local gate. It checks syntax, unit tests, requi
 
 ## Design and privacy notes
 
-The visual system uses deep emerald, warm cream and restrained gold, with system fonts and no analytics, advertising or account requirement. Personal progress, bookmarks, language and theme preferences stay in local browser storage. API responses are cached locally for practical offline use; no personal data is sent to the content providers by this app.
+The visual system uses deep emerald, warm cream and restrained gold, with system fonts and no advertising or account requirement. Optional Umami analytics records aggregate page views only; it does not receive Quran, hadith, dua, prayer, bookmark, progress, reminder or preference data. Personal progress, bookmarks, language and theme preferences stay in local browser storage. API responses are cached locally for practical offline use; no personal data is sent to the content providers by this app.
 
 ## Original project
 
