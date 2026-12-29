@@ -34,7 +34,10 @@ export async function fetchJson(url, { cacheKey = url, maxAge = DEFAULT_MAX_AGE,
     return { data, fromCache: false };
   } catch (error) {
     const stale = allowStale ? readAnyCache(cacheKey) : null;
-    if (stale) return { data: stale, fromCache: true, stale: true };
+    if (stale) {
+      if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("ramadan:cache-fallback"));
+      return { data: stale, fromCache: true, stale: true };
+    }
     throw error;
   } finally {
     clearTimeout(timer);

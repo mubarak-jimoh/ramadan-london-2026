@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+const api = await readFile(new URL("../api.js", import.meta.url), "utf8");
 const styles = await readFile(new URL("../styles.css", import.meta.url), "utf8");
 const netlify = await readFile(new URL("../netlify.toml", import.meta.url), "utf8");
 const manifest = JSON.parse(await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
@@ -26,7 +27,9 @@ test("release shell contains required attribution and provisional-date language"
   assert.doesNotMatch(html, /Ramadan 2027 preview|معاينة رمضان/);
   assert.match(html, /ramadan-london-2027\.netlify\.app/);
   assert.match(app, /function updateConnectionStatus\(offline = false\)/);
+  assert.match(app, /ramadan:cache-fallback/);
   assert.match(app, /updateConnectionStatus\(true\)/);
+  assert.match(api, /ramadan:cache-fallback/);
   assert.doesNotMatch(app, /bar\.hidden = navigator\.onLine/);
   assert.match(styles, /\.offline-bar\[hidden\]\s*\{\s*display:\s*none/);
   assert.doesNotMatch(html, /Lorem ipsum|Coming soon|TODO|FIXME/);
