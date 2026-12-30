@@ -1,16 +1,16 @@
-import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseBookId, islamHouseBookPageUrl, hadithCategoryUrl, QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY } from "./api.js?v=14";
-import { EAST_LONDON_SOURCE, EAST_LONDON_TIMETABLE, eastLondonEntry } from "./data/east-london-2027.js?v=14";
-import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, PRAYER_SOURCES, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage, validRamadanDays } from "./logic.js?v=14";
+import { fetchJson, quranUrl, hadithUrl, prayerUrl, calendarUrl, islamHouseBookUrl, islamHouseBookId, islamHouseBookPageUrl, hadithCategoryUrl, QURAN_ENGLISH_KEY, QURAN_TAFSIR_KEY } from "./api.js?v=15";
+import { EAST_LONDON_SOURCE, EAST_LONDON_TIMETABLE, eastLondonEntry } from "./data/east-london-2027.js?v=15";
+import { TIME_ZONE, RAMADAN_START, RAMADAN_DAYS, PRAYER_NAMES, PRAYER_METHODS, PRAYER_SOURCES, MOSQUE_TIMETABLES, TOTAL_QURAN_AYAHS, dailyAyahForDate, localDateKey, ramadanDates, ramadanDayForDate, getNextPrayer, getNextFastMoment, formatCountdown, safePercentage, readingPercentage, validRamadanDays, buildIcsCalendar } from "./logic.js?v=15";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const today = () => new Date();
 const EXTRA_UI = {
   en: {
-    calculationMethod: "Prayer time source", localGuidance: "Local mosque guidance ↗", offlineNotice: "Connection unavailable. Cached content is shown where available.", onlineNotice: "Back online.", openPdf: "Open PDF ↗", saved: "Saved privately", bookmarks: "Bookmarks & favourites", onThisDevice: "On this device", savedEmpty: "Your saved Quran verses, hadiths and official sources will appear here.", remove: "Remove", markRead: "Mark read", markUnread: "Mark unread", loadMore: "Load more ayahs", readCount: "ayahs read", noArabic: "Arabic record unavailable from the official source.", localComparison: "Calculation output can differ from a mosque timetable. Follow your local mosque for its published timetable and jama’ah times.", quranProgress: "Quran reading progress", quranOriginal: "Original Arabic Quran", quranEnglish: "English translation · Rowwad Translation Center", quranTafsir: "Arabic tafsir · Al-Yaseer in At-Tafseer", localizedRecord: "English record", dailyDhikr: "Daily dhikr & dua hadith", dhikrIntro: "A verified HadeethEnc record from the official dhikr and dua category.", explanation: "Explanation", grade: "Authenticity grade", hisnReaderIntro: "Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.", duaSearch: "Search dhikr and dua", duaSearchPlaceholder: "Try: supplication", duaCategory: "Dhikr & dua", officialBook: "Official Hisn al-Muslim book", sourceError: "Source issue to report: preserve the URL, record ID, language and version before contacting the source team.", calendarLength: "Calendar length", provisionalCalendar: "29 or 30 days · provisional", reminders: "Optional reminders", remindersIntro: "Private, on-device reminders. They work while this app is open; your browser may pause them when it is closed.", suhoorReminder: "Suhoor reminder", iftarReminder: "Iftar reminder", quranReminder: "Quran reading reminder", enableReminders: "Enable selected reminders", remindersDisabled: "Reminders are off", remindersEnabled: "Reminders are active while this app is open", installApp: "Install app", installUnavailable: "Install is available from your browser menu.", installed: "App installed", mosqueSourceNote: "Published by East London Mosque. Follow your nearest mosque for jama’ah times.", calculatedSourceNote: "Calculated for London with Europe/London timezone. Local mosque timetables may differ.", mosqueOutsideRange: "The published East London Mosque snapshot covers 8 February–8 March 2027. Select a calculated source for today's prayer times."
+    calculationMethod: "Prayer time source", localGuidance: "Local mosque guidance ↗", offlineNotice: "Connection unavailable. Cached content is shown where available.", onlineNotice: "Back online.", openPdf: "Open PDF ↗", saved: "Saved privately", bookmarks: "Bookmarks & favourites", onThisDevice: "On this device", savedEmpty: "Your saved Quran verses, hadiths and official sources will appear here.", remove: "Remove", markRead: "Mark read", markUnread: "Mark unread", loadMore: "Load more ayahs", readCount: "ayahs read", noArabic: "Arabic record unavailable from the official source.", localComparison: "Calculation output can differ from a mosque timetable. Follow your local mosque for its published timetable and jama’ah times.", quranProgress: "Quran reading progress", quranOriginal: "Original Arabic Quran", quranEnglish: "English translation · Rowwad Translation Center", quranTafsir: "Arabic tafsir · Al-Yaseer in At-Tafseer", localizedRecord: "English record", dailyDhikr: "Daily dhikr & dua hadith", dhikrIntro: "A verified HadeethEnc record from the official dhikr and dua category.", explanation: "Explanation", grade: "Authenticity grade", hisnReaderIntro: "Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.", duaSearch: "Search dhikr and dua", duaSearchPlaceholder: "Try: supplication", duaCategory: "Dhikr & dua", officialBook: "Official Hisn al-Muslim book", sourceError: "Source issue to report: preserve the URL, record ID, language and version before contacting the source team.", calendarLength: "Calendar length", provisionalCalendar: "29 or 30 days · provisional", reminders: "Optional reminders", remindersIntro: "Private, on-device reminders. They work while this app is open; your browser may pause them when it is closed.", suhoorReminder: "Suhoor reminder", iftarReminder: "Iftar reminder", quranReminder: "Quran reading reminder", enableReminders: "Enable selected reminders", remindersDisabled: "Reminders are off", remindersEnabled: "Reminders are active while this app is open", installApp: "Install app", installUnavailable: "Install is available from your browser menu.", installed: "App installed", mosqueSourceNote: "Published by East London Mosque. Follow your nearest mosque for jama’ah times.", calculatedSourceNote: "Calculated for London with Europe/London timezone. Local mosque timetables may differ.", mosqueOutsideRange: "The published East London Mosque snapshot covers 8 February–8 March 2027. Select a calculated source for today's prayer times.", mosqueTimetable: "Mosque timetable", officialMosque: "Official mosque timetable", calculatedPrayer: "Calculated prayer times", calendarExport: "Calendar download", calendarExportIntro: "Create a local .ics file for the selected source. Missing times are not invented.", exportSuhoor: "Suhoor ends", exportIftar: "Iftar / Maghrib", exportPrayers: "Five daily prayers", exportCalendar: "Download .ics calendar", calendarExported: "Calendar downloaded", calendarNoEvents: "Select at least one event type.", reportIssue: "Report an issue", reportIntro: "Review this report before opening an email to the official reporting route. No report is sent automatically.", reviewReport: "Review report", sendReport: "Open email draft", reportReference: "Reference", reportSource: "Source", reportVersion: "Version", reportDetails: "What appears to be wrong?", reportPreview: "Report preview", reportRoute: "Official route: admin@islamhouse.com", reportRequired: "Add a short description before reviewing.", sharingPage: "Mosque sharing page"
   },
   ar: {
-    calculationMethod: "مصدر مواقيت الصلاة", localGuidance: "إرشادات المسجد المحلي ↗", offlineNotice: "تعذر الاتصال. سيظهر المحتوى المخزن مؤقتاً إن توفر.", onlineNotice: "عاد الاتصال.", openPdf: "فتح PDF ↗", saved: "المحفوظات الخاصة", bookmarks: "الإشارات والمفضلة", onThisDevice: "على هذا الجهاز", savedEmpty: "ستظهر هنا الآيات والأحاديث والمصادر الرسمية المحفوظة.", remove: "إزالة", markRead: "تحديد كمقروء", markUnread: "تحديد كغير مقروء", loadMore: "تحميل المزيد من الآيات", readCount: "آيات مقروءة", noArabic: "السجل العربي غير متاح من المصدر الرسمي.", localComparison: "قد تختلف نتيجة الحساب عن جدول المسجد. اتبع جدول مسجدك المحلي ومواقيت الجماعة المنشورة.", quranProgress: "تقدم قراءة القرآن", quranOriginal: "النص العربي الأصلي للقرآن", quranEnglish: "الترجمة الإنجليزية · مركز رواد الترجمة", quranTafsir: "التفسير العربي · اليسير في التفسير", localizedRecord: "السجل العربي", dailyDhikr: "حديث الذكر والدعاء اليوم", dhikrIntro: "سجل موثق من حديث إنك ضمن التصنيف الرسمي للذكر والدعاء.", explanation: "الشرح", grade: "درجة الحديث", hisnReaderIntro: "اقرأ الكتاب كما نُشر من خلال ملف PDF الرسمي من إسلام هاوس. لا يعيد هذا العارض كتابة المصدر أو إعادة صياغته.", duaSearch: "ابحث في الذكر والدعاء", duaSearchPlaceholder: "جرّب: الدعاء", duaCategory: "الذكر والدعاء", officialBook: "كتاب حصن المسلم الرسمي", sourceError: "للإبلاغ عن خطأ في المصدر: احتفظ بالرابط ومعرف السجل واللغة والإصدار قبل التواصل مع فريق المصدر.", calendarLength: "مدة التقويم", provisionalCalendar: "٢٩ أو ٣٠ يوماً · مبدئي", reminders: "تذكيرات اختيارية", remindersIntro: "تذكيرات خاصة على هذا الجهاز. تعمل أثناء فتح التطبيق؛ قد يوقفها المتصفح عند إغلاقه.", suhoorReminder: "تذكير السحور", iftarReminder: "تذكير الإفطار", quranReminder: "تذكير قراءة القرآن", enableReminders: "تفعيل التذكيرات المختارة", remindersDisabled: "التذكيرات متوقفة", remindersEnabled: "التذكيرات فعالة أثناء فتح التطبيق", installApp: "تثبيت التطبيق", installUnavailable: "التثبيت متاح من قائمة المتصفح.", installed: "تم تثبيت التطبيق", mosqueSourceNote: "منشور من مسجد شرق لندن. اتبع مسجدك الأقرب لأوقات الجماعة.", calculatedSourceNote: "محسوبة للندن بتوقيت Europe/London. قد تختلف عن جداول المساجد المحلية.", mosqueOutsideRange: "يغطي جدول مسجد شرق لندن المنشور الفترة من ٨ فبراير إلى ٨ مارس ٢٠٢٧. اختر مصدراً حسابياً لمواقيت اليوم."
+    calculationMethod: "مصدر مواقيت الصلاة", localGuidance: "إرشادات المسجد المحلي ↗", offlineNotice: "تعذر الاتصال. سيظهر المحتوى المخزن مؤقتاً إن توفر.", onlineNotice: "عاد الاتصال.", openPdf: "فتح PDF ↗", saved: "المحفوظات الخاصة", bookmarks: "الإشارات والمفضلة", onThisDevice: "على هذا الجهاز", savedEmpty: "ستظهر هنا الآيات والأحاديث والمصادر الرسمية المحفوظة.", remove: "إزالة", markRead: "تحديد كمقروء", markUnread: "تحديد كغير مقروء", loadMore: "تحميل المزيد من الآيات", readCount: "آيات مقروءة", noArabic: "السجل العربي غير متاح من المصدر الرسمي.", localComparison: "قد تختلف نتيجة الحساب عن جدول المسجد. اتبع جدول مسجدك المحلي ومواقيت الجماعة المنشورة.", quranProgress: "تقدم قراءة القرآن", quranOriginal: "النص العربي الأصلي للقرآن", quranEnglish: "الترجمة الإنجليزية · مركز رواد الترجمة", quranTafsir: "التفسير العربي · اليسير في التفسير", localizedRecord: "السجل العربي", dailyDhikr: "حديث الذكر والدعاء اليوم", dhikrIntro: "سجل موثق من حديث إنك ضمن التصنيف الرسمي للذكر والدعاء.", explanation: "الشرح", grade: "درجة الحديث", hisnReaderIntro: "اقرأ الكتاب كما نُشر من خلال ملف PDF الرسمي من إسلام هاوس. لا يعيد هذا العارض كتابة المصدر أو إعادة صياغته.", duaSearch: "ابحث في الذكر والدعاء", duaSearchPlaceholder: "جرّب: الدعاء", duaCategory: "الذكر والدعاء", officialBook: "كتاب حصن المسلم الرسمي", sourceError: "للإبلاغ عن خطأ في المصدر: احتفظ بالرابط ومعرف السجل واللغة والإصدار قبل التواصل مع فريق المصدر.", calendarLength: "مدة التقويم", provisionalCalendar: "٢٩ أو ٣٠ يوماً · مبدئي", reminders: "تذكيرات اختيارية", remindersIntro: "تذكيرات خاصة على هذا الجهاز. تعمل أثناء فتح التطبيق؛ قد يوقفها المتصفح عند إغلاقه.", suhoorReminder: "تذكير السحور", iftarReminder: "تذكير الإفطار", quranReminder: "تذكير قراءة القرآن", enableReminders: "تفعيل التذكيرات المختارة", remindersDisabled: "التذكيرات متوقفة", remindersEnabled: "التذكيرات فعالة أثناء فتح التطبيق", installApp: "تثبيت التطبيق", installUnavailable: "التثبيت متاح من قائمة المتصفح.", installed: "تم تثبيت التطبيق", mosqueSourceNote: "منشور من مسجد شرق لندن. اتبع مسجدك الأقرب لأوقات الجماعة.", calculatedSourceNote: "محسوبة للندن بتوقيت Europe/London. قد تختلف عن جداول المساجد المحلية.", mosqueOutsideRange: "يغطي جدول مسجد شرق لندن المنشور الفترة من ٨ فبراير إلى ٨ مارس ٢٠٢٧. اختر مصدراً حسابياً لمواقيت اليوم.", mosqueTimetable: "جدول المسجد", officialMosque: "جدول مسجد رسمي", calculatedPrayer: "مواقيت محسوبة", calendarExport: "تنزيل التقويم", calendarExportIntro: "أنشئ ملف .ics محلياً للمصدر المختار. لا يتم اختراع المواقيت الناقصة.", exportSuhoor: "نهاية السحور", exportIftar: "الإفطار / المغرب", exportPrayers: "الصلوات الخمس", exportCalendar: "تنزيل تقويم .ics", calendarExported: "تم تنزيل التقويم", calendarNoEvents: "اختر نوع حدث واحداً على الأقل.", reportIssue: "الإبلاغ عن خطأ", reportIntro: "راجع البلاغ قبل فتح رسالة إلى جهة الإبلاغ الرسمية. لا يتم إرسال أي بلاغ تلقائياً.", reviewReport: "مراجعة البلاغ", sendReport: "فتح مسودة بريد", reportReference: "المرجع", reportSource: "المصدر", reportVersion: "الإصدار", reportDetails: "ما الخطأ الظاهر؟", reportPreview: "معاينة البلاغ", reportRoute: "الجهة الرسمية: admin@islamhouse.com", reportRequired: "أضف وصفاً مختصراً قبل المراجعة.", sharingPage: "صفحة مشاركة المسجد"
   }
 };
 
@@ -106,17 +106,13 @@ function renderPrayerMethods() {
   const select = $("#prayerMethod");
   if (!select) return;
   state.prayerSource = selectedPrayerSource().id;
-  select.innerHTML = PRAYER_SOURCES.map((source) => `<option value="${escapeHtml(source.id)}">${escapeHtml(source.name)} · ${escapeHtml(source.note)}</option>`).join("");
+  const verifiedSources = PRAYER_SOURCES.filter((source) => source.type !== "official" || MOSQUE_TIMETABLES.some((mosque) => mosque.id === source.id && mosque.status === "verified"));
+  select.innerHTML = verifiedSources.map((source) => `<option value="${escapeHtml(source.id)}">${escapeHtml(source.name)} · ${escapeHtml(source.note)}</option>`).join("");
   select.value = state.prayerSource;
   const sourceConfig = selectedPrayerSource();
   const method = sourceConfig.type === "calculated" ? selectedPrayerMethod() : null;
   const calendarLength = $("#calendarLength");
-  if (calendarLength) {
-    const thirtyDayOption = calendarLength.querySelector("option[value='30']");
-    if (thirtyDayOption) thirtyDayOption.disabled = sourceConfig.type === "official";
-    if (sourceConfig.type === "official" && state.ramadanDays === 30) { state.ramadanDays = 29; localStorage.setItem("ramadan-london:ramadan-days", "29"); }
-    calendarLength.value = String(state.ramadanDays);
-  }
+  if (calendarLength) calendarLength.value = String(state.ramadanDays);
   $("#methodNote").textContent = sourceConfig.type === "official" ? `${sourceConfig.note} · ${t("mosqueSourceNote")}` : `${method.name} · London · ${TIME_ZONE} · ${t("calculatedSourceNote")}`;
   const source = $(".calendar-source a");
   if (source) {
@@ -225,7 +221,7 @@ async function loadCalendar() {
       state.calendar = EAST_LONDON_TIMETABLE.filter((entry) => new Set(ramadanDates(RAMADAN_START, state.ramadanDays)).has(entry.date));
       if (!state.calendar.length) throw new Error("No official mosque timetable rows");
       renderCalendarRows(state.calendar);
-      $("#calendarStatus").textContent = `${EAST_LONDON_TIMETABLE.length} published days · East London Mosque`;
+      $("#calendarStatus").textContent = `${state.calendar.length} published days · East London Mosque${state.ramadanDays === 30 ? " · day 30 not yet published" : ""}`;
       renderPrayerMethods();
       return;
     }
@@ -249,6 +245,20 @@ function renderCalendarRows(entries) {
       const isToday = key === localDateKey();
       return `<tr class="${isToday ? "today" : ""}"><td>${index + 1}</td><td>${escapeHtml(formatDate(key, { weekday: "short" }))}</td><td>${escapeHtml(formatTime(entry.timings.Fajr))}</td><td>${escapeHtml(formatTime(entry.timings.Maghrib))}</td><td>${escapeHtml(formatTime(entry.timings.Isha))}</td></tr>`;
   }).join("");
+}
+
+function downloadCalendar() {
+  const include = { suhoor: $("#exportSuhoor")?.checked, iftar: $("#exportIftar")?.checked, prayers: $("#exportPrayers")?.checked };
+  if (!Object.values(include).some(Boolean)) return showToast(t("calendarNoEvents"));
+  const ics = buildIcsCalendar(state.calendar, { include });
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `ramadan-london-2027-${state.prayerSource}.ics`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(t("calendarExported"));
 }
 
 function toIsoDate(ddmmyyyy = "") { const [day, month, year] = ddmmyyyy.split("-"); return `${year}-${month}-${day}`; }
@@ -579,6 +589,52 @@ function updateDuaPage(delta = 0, explicitPage = null) {
   updateBookmarkButtons();
 }
 
+function reportPayload(type = "quran") {
+  if (type === "quran" && state.quran) return { reference: `Quran ${state.quran.coordinate.surah}:${state.quran.coordinate.ayah}`, source: "QuranEnc.com", version: `${state.quran.meta.title} · ${state.quran.meta.version || "—"}`, excerpt: `${state.quran.arabic_text}\n${state.quran.translation}`, href: state.quran.meta.sourcePage || "https://quranenc.com/en/home/api" };
+  if (type === "hadith" && state.hadith) return { reference: `${state.hadith.title} · ID ${state.hadith.id || "—"}`, source: "HadeethEnc.com", version: state.hadith.grade || "Not supplied", excerpt: state.hadith.hadeeth, href: "https://hadeethenc.com/en/home" };
+  if (type === "dua" && state.duaHadith) return { reference: `${state.duaHadith.title} · ID ${state.duaHadith.id || "—"}`, source: "HadeethEnc.com · category 268", version: state.duaHadith.grade || "Not supplied", excerpt: state.duaHadith.hadeeth, href: hadithCategoryUrl(state.locale) };
+  if (type === "hisn") { const book = activeDuaBook(); return { reference: `${book?.title || "Hisn al-Muslim"} · page ${state.duaPage}`, source: "IslamHouse.com", version: book?.updated_at || "Not supplied", excerpt: "Official Hisn al-Muslim publication viewer", href: islamHouseBookPageUrl(state.locale) }; }
+  return { reference: "Ramadan London source content", source: "Ramadan London", version: "Not supplied", excerpt: "" , href: "https://ramadanlondon.netlify.app/" };
+}
+
+function openReportDialog(type = "quran") {
+  const dialog = $("#reportDialog");
+  if (!dialog) return;
+  const payload = reportPayload(type);
+  $("#reportReference").value = payload.reference;
+  $("#reportSource").value = payload.source;
+  $("#reportVersion").value = payload.version;
+  $("#reportDetails").value = "";
+  $("#reportPreview").hidden = true;
+  $("#sendReportButton").hidden = true;
+  dialog.dataset.href = payload.href;
+  dialog.dataset.excerpt = payload.excerpt;
+  dialog.showModal();
+}
+
+function reviewReport(event) {
+  event.preventDefault();
+  const details = $("#reportDetails").value.trim();
+  if (!details) return showToast(t("reportRequired"));
+  const payload = [
+    `${t("reportReference")}: ${$("#reportReference").value.trim()}`,
+    `${t("reportSource")}: ${$("#reportSource").value.trim()}`,
+    `${t("reportVersion")}: ${$("#reportVersion").value.trim() || "Not supplied"}`,
+    `Official URL: ${$("#reportDialog").dataset.href || "https://ramadanlondon.netlify.app/"}`,
+    `Reported issue: ${details}`,
+    `Displayed excerpt/reference: ${$("#reportDialog").dataset.excerpt || "Not available"}`,
+  ].join("\n");
+  $("#reportPreviewText").textContent = payload;
+  $("#reportPreview").hidden = false;
+  $("#sendReportButton").hidden = false;
+}
+
+function sendReport() {
+  const subject = encodeURIComponent(`Ramadan London source report · ${$("#reportReference").value.trim()}`);
+  const body = encodeURIComponent($("#reportPreviewText").textContent);
+  window.location.href = `mailto:admin@islamhouse.com?subject=${subject}&body=${body}`;
+}
+
 function updateConnectionStatus(offline = null) {
   const bar = $("#offlineBar");
   if (!bar) return;
@@ -599,6 +655,7 @@ function initEvents() {
   $("#refreshPrayerButton").addEventListener("click", () => loadPrayer(localDateKey()));
   $("#prayerMethod").addEventListener("change", async (event) => { state.prayerSource = event.target.value; const selected = selectedPrayerSource(); if (selected.type === "calculated") state.prayerMethod = selected.method; localStorage.setItem("ramadan-london:prayer-source", state.prayerSource); localStorage.setItem("ramadan-london:prayer-method", String(state.prayerMethod)); renderPrayerMethods(); await Promise.all([loadPrayer(), loadCalendar()]); });
   $("#calendarLength").addEventListener("change", async (event) => { state.ramadanDays = validRamadanDays(event.target.value); localStorage.setItem("ramadan-london:ramadan-days", String(state.ramadanDays)); await loadCalendar(); });
+  $("#downloadCalendarButton")?.addEventListener("click", downloadCalendar);
   $("#resetTrackerButton").addEventListener("click", () => { localStorage.removeItem(`ramadan-london:habits:${localDateKey()}`); renderHabits(); showToast(t("resetDone")); });
   $("#habitList").addEventListener("change", (event) => { if (event.target.matches("[data-habit]")) updateHabit(event.target.dataset.habit, event.target.checked); });
   $$(".bookmark-button").forEach((button) => button.addEventListener("click", () => toggleBookmark(button.dataset.bookmarkType)));
@@ -610,6 +667,10 @@ function initEvents() {
   $("#loadHadithButton").addEventListener("click", searchHadith); $("#hadithSearch").addEventListener("keydown", (event) => { if (event.key === "Enter") searchHadith(); }); $("#hadithResults").addEventListener("click", (event) => { const button = event.target.closest(".hadith-detail-button"); if (button) showHadithDetail(button.closest(".hadith-result")); if (event.target.closest(".hadith-back-button")) searchHadith(); });
   $("#duaSearch").addEventListener("input", () => renderDuaResults()); $("#duaResults").addEventListener("click", (event) => { const button = event.target.closest(".dua-detail-button"); if (button) showDuaDetail(button.closest(".dua-result")); if (event.target.closest(".dua-back-button")) renderDuaResults(); });
   $("#enableRemindersButton").addEventListener("click", enableReminders);
+  $("#reportForm")?.addEventListener("submit", reviewReport);
+  $("#sendReportButton")?.addEventListener("click", sendReport);
+  $("#closeReportButton")?.addEventListener("click", () => $("#reportDialog")?.close());
+  $$('[data-report]').forEach((button) => button.addEventListener("click", () => openReportDialog(button.dataset.report)));
   $("#installButton").addEventListener("click", installApp);
   window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); state.installPrompt = event; renderInstallButton(); });
   window.addEventListener("appinstalled", () => { state.installPrompt = null; renderInstallButton(); showToast(t("installed")); });

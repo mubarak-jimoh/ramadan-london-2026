@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)));
-const required = ["index.html", "styles.css", "app.js", "api.js", "logic.js", "data/east-london-2027.js", "manifest.webmanifest", "sw.js", "icon.svg", "social-card.svg", "social-card.png", "robots.txt", "sitemap.xml", "netlify.toml", "content-versions.json"];
+const required = ["index.html", "sharing.html", "sharing.js", "styles.css", "app.js", "api.js", "logic.js", "data/east-london-2027.js", "manifest.webmanifest", "sw.js", "icon.svg", "social-card.svg", "social-card.png", "robots.txt", "sitemap.xml", "netlify.toml", "content-versions.json"];
 for (const file of required) await access(join(root, file));
 const html = await readFile(join(root, "index.html"), "utf8");
 for (const asset of ["styles.css", "app.js", "manifest.webmanifest", "social-card.png"]) {

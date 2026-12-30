@@ -37,7 +37,7 @@ test("fetchJson caches successful official responses", async () => {
 });
 
 test("fetchJson returns stale cache during an outage without inventing data", async () => {
-  storage.set("ramadan-london:cache:test:stale", JSON.stringify({ savedAt: Date.now() - 99_999_999, value: { source: "official-cache" } }));
+  storage.set("ramadan-london:cache:2027-v15:test:stale", JSON.stringify({ savedAt: Date.now() - 99_999_999, value: { source: "official-cache" } }));
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => { throw new Error("offline"); };
   const response = await fetchJson("https://example.test/outage", { cacheKey: "test:stale", maxAge: 1 });

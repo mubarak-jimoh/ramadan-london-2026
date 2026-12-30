@@ -13,6 +13,17 @@ export const PRAYER_SOURCES = [
   { id: "calculated-15", type: "calculated", method: 15, name: "Moonsighting Committee Worldwide", note: "AlAdhan method 15" },
   { id: "east-london-unified-2027", type: "official", method: null, name: "East London Mosque · London Unified", note: "Official published timetable · Ramadan 2027" },
 ];
+export const MOSQUE_TIMETABLES = [
+  {
+    id: "east-london-unified-2027",
+    mosque: "East London Mosque",
+    name: "East London Mosque · London Unified",
+    sourceUrl: "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
+    status: "verified",
+    coverage: "2027-02-08/2027-03-08",
+    note: "Official published Ramadan 2027 snapshot; only the published prayer beginnings are included.",
+  },
+];
 export const DAILY_AYAHS = Array.from({ length: RAMADAN_DAYS }, (_, index) => ({
   surah: 2,
   ayah: 183 + index,
@@ -109,4 +120,39 @@ export function safePercentage(completed, total) {
 
 export function readingPercentage(readCount, total = TOTAL_QURAN_AYAHS) {
   return safePercentage(readCount, total);
+}
+
+function icsEscape(value = "") {
+  return String(value).replace(/[\\;,\n]/g, (character) => ({ "\\": "\\\\", ";": "\\;", ",": "\\,", "\n": "\\n" }[character]));
+}
+
+function icsLocalDateTime(value, timeZone = TIME_ZONE) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value: part }) => [type, part]));
+  return `${values.year}${values.month}${values.day}T${values.hour}${values.minute}${values.second}`;
+}
+
+export function buildIcsCalendar(entries = [], { title = "Ramadan London 2027", include = {}, timeZone = TIME_ZONE, now = new Date() } = {}) {
+  const selected = { suhoor: true, iftar: true, prayers: true, ...include };
+  const prayerLabels = { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" };
+  const events = [];
+  entries.forEach((entry, index) => {
+    const dateKey = typeof entry.date === "string" ? entry.date : entry.date?.gregorian?.date?.split("-").reverse().join("-");
+    if (!dateKey || !entry.timings) return;
+    const add = (key, summary, description) => {
+      const stamp = icsLocalDateTime(entry.timings[key], timeZone);
+      if (!stamp) return;
+      events.push({ uid: `ramadan-london-${dateKey}-${key.toLowerCase()}@ramadanlondon.netlify.app`, stamp, summary, description, dateKey });
+    };
+    if (selected.suhoor) add("Imsak", "Suhoor ends", "Ramadan London · Suhoor ends · provisional Ramadan date");
+    if (selected.iftar) add("Maghrib", "Iftar / Maghrib", "Ramadan London · Iftar / Maghrib · provisional Ramadan date");
+    if (selected.prayers) Object.entries(prayerLabels).forEach(([key, label]) => { if (key !== "Maghrib") add(key, label, `Ramadan London · ${label} prayer · provisional Ramadan date`); });
+  });
+  const stamp = icsLocalDateTime(now, "UTC")?.replace(/T/, "T") || "19700101T000000";
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ramadan London//Ramadan 2027//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Ramadan London 2027", `X-WR-TIMEZONE:${timeZone}`, "BEGIN:VTIMEZONE", `TZID:${timeZone}`, "BEGIN:DAYLIGHT", "TZOFFSETFROM:+0000", "TZOFFSETTO:+0100", "TZNAME:BST", "DTSTART:20270328T010000", "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU", "END:DAYLIGHT", "BEGIN:STANDARD", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0000", "TZNAME:GMT", "DTSTART:20271031T020000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "END:STANDARD", "END:VTIMEZONE"];
+  events.forEach((event) => lines.push("BEGIN:VEVENT", `UID:${event.uid}`, `DTSTAMP:${stamp}Z`, `DTSTART;TZID=${timeZone}:${event.stamp}`, `SUMMARY:${icsEscape(event.summary)}`, `DESCRIPTION:${icsEscape(event.description)}`, `URL:https://ramadanlondon.netlify.app/`, "END:VEVENT"));
+  lines.push("END:VCALENDAR");
+  return `${lines.join("\r\n")}\r\n`;
 }

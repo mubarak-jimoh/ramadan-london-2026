@@ -27,7 +27,7 @@
     <link rel="apple-touch-icon" href="icon.svg" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <script
       defer
       src="https://cloud.umami.is/script.js"
@@ -122,7 +122,7 @@
               <button class="text-button" id="refreshPrayerButton" type="button" data-i18n="refresh">Refresh</button>
             </div>
             <div class="method-controls">
-              <label><span data-i18n="calculationMethod">Prayer time source</span><select id="prayerMethod" aria-label="Choose prayer time source"></select></label>
+              <label><span data-i18n="mosqueTimetable">Prayer time source</span><select id="prayerMethod" aria-label="Choose a calculated method or verified mosque timetable"></select></label>
               <a href="https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained" target="_blank" rel="noreferrer" data-i18n="localGuidance">London Unified guidance ↗</a>
             </div>
             <div class="method-note"><span class="method-dot"></span><span id="methodNote" data-i18n="methodNote">Muslim World League · London coordinates · Europe/London</span></div>
@@ -166,7 +166,7 @@
             <p class="content-label" id="quranContentLabel" data-i18n="quranEnglish">English translation · Rowwad Translation Center</p>
             <p class="translation-text" id="quranTranslation"></p>
             <div class="content-footer">
-              <div class="source-line" id="quranSource"></div>
+              <div class="source-line" id="quranSource"></div><button class="text-button report-button" type="button" data-report="quran" data-i18n="reportIssue">Report an issue</button>
               <div class="content-actions"><button class="text-button" data-share="quran" type="button" data-i18n="share">Share</button><a class="text-button" href="#quran" data-i18n="openReader">Open reader</a></div>
             </div>
           </article>
@@ -180,7 +180,7 @@
             <details class="arabic-details"><summary data-i18n="showArabic">Show Arabic</summary><p class="arabic-text compact" id="hadithArabic" lang="ar" dir="rtl"></p></details>
             <div class="explanation-block"><span class="grade-badge" id="hadithGrade">—</span><p id="hadithExplanation"></p></div>
             <div class="content-footer">
-              <div class="source-line" id="hadithSource"></div>
+              <div class="source-line" id="hadithSource"></div><button class="text-button report-button" type="button" data-report="hadith" data-i18n="reportIssue">Report an issue</button>
               <div class="content-actions"><button class="text-button" data-share="hadith" type="button" data-i18n="share">Share</button><a class="text-button" href="#hadith" data-i18n="openLibrary">Open library</a></div>
             </div>
           </article>
@@ -194,8 +194,8 @@
             <p class="content-label" id="dailyDuaContentLabel" data-i18n="localizedRecord">English record</p><p class="hadith-text" id="dailyDuaEnglish" lang="en" dir="ltr"></p>
             <details class="arabic-details" open><summary data-i18n="showArabic">Show Arabic</summary><p class="arabic-text compact" id="dailyDuaArabic" lang="ar" dir="rtl"></p></details>
             <div class="explanation-block"><span class="grade-badge" id="dailyDuaGrade">—</span><p><strong data-i18n="explanation">Explanation</strong><br /><span id="dailyDuaExplanation"></span></p></div>
-            <div class="content-footer"><div class="source-line" id="dailyDuaSource"></div><div class="content-actions"><button class="text-button" data-share="dua" type="button" data-i18n="share">Share</button><a class="text-button" href="#duas" data-i18n="openLibrary">Open library</a></div></div>
-            <div class="official-book-panel"><div class="card-heading"><div><p class="eyebrow" data-i18n="officialBook">Official Hisn al-Muslim book</p><h3 id="hisnBookTitle">Loading official book…</h3></div><button class="round-button bookmark-button" data-bookmark-type="hisn" type="button" aria-label="Bookmark official Hisn al-Muslim book">♡</button></div><p class="muted" data-i18n="hisnReaderIntro">Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.</p><div class="dua-controls"><button class="round-button" id="duaPrevious" type="button" aria-label="Previous dua page">←</button><label class="page-input"><span data-i18n="page">Official page</span><input id="duaPageInput" type="number" min="1" max="999" value="1" inputmode="numeric" /></label><button class="round-button" id="duaNext" type="button" aria-label="Next dua page">→</button></div><div class="pdf-frame-wrap"><iframe id="duaFrame" title="Official Hisn al-Muslim dua page" loading="lazy"></iframe><div class="pdf-fallback"><span data-i18n="pdfUnavailable">The official PDF viewer is unavailable here.</span> <a id="duaBookSourceFallback" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openOriginal">Open the original page ↗</a></div></div><div class="content-footer"><div class="source-line" id="duaBookSourceLine"><span data-i18n="source">Source</span>: <a id="duaBookSource" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer">IslamHouse.com ↗</a></div><div class="content-actions"><a class="text-button" id="duaPdfLink" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openPdf">Open PDF ↗</a><button class="text-button" data-share="hisn" type="button" data-i18n="shareSource">Share source</button></div></div></div>
+            <div class="content-footer"><div class="source-line" id="dailyDuaSource"></div><div class="content-actions"><button class="text-button" data-share="dua" type="button" data-i18n="share">Share</button><button class="text-button" type="button" data-report="dua" data-i18n="reportIssue">Report an issue</button><a class="text-button" href="#duas" data-i18n="openLibrary">Open library</a></div></div>
+            <div class="official-book-panel"><div class="card-heading"><div><p class="eyebrow" data-i18n="officialBook">Official Hisn al-Muslim book</p><h3 id="hisnBookTitle">Loading official book…</h3></div><button class="round-button bookmark-button" data-bookmark-type="hisn" type="button" aria-label="Bookmark official Hisn al-Muslim book">♡</button></div><p class="muted" data-i18n="hisnReaderIntro">Read the exact publication through the official IslamHouse PDF. This viewer never rewrites or paraphrases the source.</p><div class="dua-controls"><button class="round-button" id="duaPrevious" type="button" aria-label="Previous dua page">←</button><label class="page-input"><span data-i18n="page">Official page</span><input id="duaPageInput" type="number" min="1" max="999" value="1" inputmode="numeric" /></label><button class="round-button" id="duaNext" type="button" aria-label="Next dua page">→</button></div><div class="pdf-frame-wrap"><iframe id="duaFrame" title="Official Hisn al-Muslim dua page" loading="lazy"></iframe><div class="pdf-fallback"><span data-i18n="pdfUnavailable">The official PDF viewer is unavailable here.</span> <a id="duaBookSourceFallback" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openOriginal">Open the original page ↗</a></div></div><div class="content-footer"><div class="source-line" id="duaBookSourceLine"><span data-i18n="source">Source</span>: <a id="duaBookSource" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer">IslamHouse.com ↗</a></div><div class="content-actions"><a class="text-button" id="duaPdfLink" href="https://islamhouse.com/en/books/39062/" target="_blank" rel="noreferrer" data-i18n="openPdf">Open PDF ↗</a><button class="text-button" data-share="hisn" type="button" data-i18n="shareSource">Share source</button><button class="text-button" type="button" data-report="hisn" data-i18n="reportIssue">Report an issue</button></div></div></div>
           </article>
         </section>
 
@@ -203,6 +203,7 @@
           <div class="section-heading"><div><p class="eyebrow" data-i18n="ramadanCalendar">Ramadan calendar</p><h2 data-i18n="thirtyDays">29 or 30 days, one view.</h2></div><div class="calendar-controls"><label><span data-i18n="calendarLength">Calendar length</span><select id="calendarLength" aria-label="Choose provisional Ramadan calendar length"><option value="30">30 days · provisional</option><option value="29">29 days · provisional</option></select></label><span class="calendar-status" id="calendarStatus" data-i18n="loading">Loading…</span></div></div>
           <div class="table-wrap"><table><caption class="sr-only">Ramadan 1448 prayer times for London</caption><thead><tr><th data-i18n="day">Day</th><th data-i18n="date">Date</th><th data-i18n="fajr">Fajr</th><th data-i18n="maghrib">Maghrib / Iftar</th><th data-i18n="isha">Isha</th></tr></thead><tbody id="calendarBody"><tr><td colspan="5" class="empty-state" data-i18n="calendarLoading">Loading official London timetable…</td></tr></tbody></table></div>
           <p class="source-line calendar-source"><span data-i18n="calendarSource">Prayer times calculated with</span> <a href="https://aladhan.com/calculation-methods" target="_blank" rel="noreferrer">Muslim World League (method 3) ↗</a>. <span data-i18n="calendarDisclaimer">Local mosque timetables may differ.</span> <span data-i18n="provisionalCalendar">29 or 30 days · provisional</span></p>
+          <div class="calendar-export" aria-labelledby="calendarExportTitle"><div><h3 id="calendarExportTitle" data-i18n="calendarExport">Calendar download</h3><p class="muted" data-i18n="calendarExportIntro">Create a local .ics file for the selected source. Missing times are not invented.</p></div><div class="calendar-export-options"><label><input id="exportSuhoor" type="checkbox" checked /> <span data-i18n="exportSuhoor">Suhoor ends</span></label><label><input id="exportIftar" type="checkbox" checked /> <span data-i18n="exportIftar">Iftar / Maghrib</span></label><label><input id="exportPrayers" type="checkbox" checked /> <span data-i18n="exportPrayers">Five daily prayers</span></label></div><button class="secondary-button" id="downloadCalendarButton" type="button" data-i18n="exportCalendar">Download .ics calendar</button></div>
         </section>
 
         <section class="library-section" id="quran" data-reveal>
@@ -237,15 +238,28 @@
 
       <footer class="site-footer">
         <div><strong>Ramadan London</strong><p data-i18n="footerText">A private, source-first Ramadan companion for London.</p></div>
-        <div class="footer-links"><a href="CONTENT_ATTRIBUTION.md">Attribution policy</a><a href="README.md">Project notes</a><a href="mailto:admin@islamhouse.com">Report source error</a></div>
+        <div class="footer-links"><a href="sharing.html" data-i18n="sharingPage">Mosque sharing page</a><a href="CONTENT_ATTRIBUTION.md">Attribution policy</a><a href="README.md">Project notes</a><button class="text-button" type="button" data-report="general" data-i18n="reportIssue">Report an issue</button></div>
         <p class="footer-note" data-i18n="notEndorsed">Not affiliated with or endorsed by IslamHouse, QuranEnc or HadeethEnc.</p>
       </footer>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="reportDialog" aria-labelledby="reportDialogTitle">
+      <form id="reportForm" class="report-form">
+        <div class="section-heading"><div><p class="eyebrow">Ramadan London</p><h2 id="reportDialogTitle" data-i18n="reportIssue">Report an issue</h2></div><button class="round-button" id="closeReportButton" type="button" aria-label="Close">×</button></div>
+        <p class="muted" data-i18n="reportIntro">Review this report before opening an email to the official reporting route. No report is sent automatically.</p>
+        <label><span data-i18n="reportReference">Reference</span><input id="reportReference" required /></label>
+        <label><span data-i18n="reportSource">Source</span><input id="reportSource" required /></label>
+        <label><span data-i18n="reportVersion">Version</span><input id="reportVersion" /></label>
+        <label><span data-i18n="reportDetails">What appears to be wrong?</span><textarea id="reportDetails" rows="4" required></textarea></label>
+        <p class="source-line" data-i18n="reportRoute">Official route: admin@islamhouse.com</p>
+        <div class="content-actions"><button class="secondary-button" type="submit" data-i18n="reviewReport">Review report</button><button class="primary-button" id="sendReportButton" type="button" hidden data-i18n="sendReport">Open email draft</button></div>
+        <section id="reportPreview" hidden class="report-preview"><h3 data-i18n="reportPreview">Report preview</h3><pre id="reportPreviewText"></pre></section>
+      </form>
+    </dialog>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebApplication","name":"Ramadan London 2027","applicationCategory":"LifestyleApplication","operatingSystem":"iOS, Android, Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"A private, source-first Ramadan companion for London."}
     </script>
-    <script type="module" src="app.js?v=14"></script>
+    <script type="module" src="app.js?v=15"></script>
   </body>
 </html>
