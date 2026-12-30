@@ -25,6 +25,8 @@ npm run build
 
 `npm run content:validate` needs network access and updates `content-versions.json`. Commit that generated metadata alongside the release so reviewers can see which QuranEnc version and source records were checked.
 
+The scheduled `.github/workflows/content-monitor.yml` runs `npm run content:monitor` daily and on relevant changes. A failure is an alert, not a deployment: verify the official source and run `npm run content:validate` only after review. Do not use a content-monitor result to auto-publish religious content.
+
 ## Post-deploy smoke test
 
-Open the HTTPS URL and verify the dashboard, calendar, Quran reader, hadith search and official dua PDF. Toggle Arabic and dark mode, inspect the mobile layout, then reload once offline to confirm the app shell remains available. Do not call the deployment officially approved until the relevant moon-sighting authority has confirmed Ramadan dates.
+Open the HTTPS URL and verify the dashboard, calendar, `.ics` export, Quran reader, hadith search, issue-report review flow and official dua PDF. Toggle Arabic and dark mode, inspect the mobile layout, open the mosque sharing page, then reload once offline to confirm the app shell remains available. Do not call the deployment officially approved until the relevant moon-sighting authority has confirmed Ramadan dates.

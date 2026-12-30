@@ -35,4 +35,10 @@ All supplied religious content remains free to every user. Sharing adds source a
 
 ## Reporting errors
 
-Do not correct source text inside the app while continuing to attribute it to the source. Record the URL, content identifier, returned version (for QuranEnc), language and a short description of the suspected error, then report it to `admin@islamhouse.com` or the relevant source team. The release audit should be rerun after the provider confirms an update.
+Do not correct source text inside the app while continuing to attribute it to the source. The accessible “Report an issue” dialog pre-fills the current reference, source, version where available and official URL. Users review the report locally, then choose to open an email draft; no report is sent automatically and no account or unnecessary personal information is collected. Record the URL, content identifier, returned version (for QuranEnc), language and a short description of the suspected error, then report it to `admin@islamhouse.com` or the relevant source team. The release audit should be rerun after the provider confirms an update.
+
+## Automated monitoring
+
+`npm run content:validate` refreshes the reviewed `content-versions.json` baseline. `npm run content:monitor` compares the live official endpoints with that baseline and fails on version changes, missing fields, unavailable sources or SHA-256 fingerprints changing in the monitored metadata, sample ayahs, HadeethEnc category records, Hisn al-Muslim attachments or verified mosque snapshot. The scheduled GitHub Action creates one owner-visible issue when attention is required. It never edits the baseline, publishes content or deploys the site automatically. A maintainer must verify the official source, review the change, report errors and intentionally update the baseline.
+
+After a verified content update, the maintainer bumps `CONTENT_CACHE_VERSION` in `api.js` and the service-worker shell version before release. This creates a new cache namespace and safely leaves old responses unused without deleting user bookmarks, progress or preferences. Unverified monitor changes never trigger this bump.

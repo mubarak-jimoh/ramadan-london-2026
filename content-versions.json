@@ -1,6 +1,12 @@
 {
-  "checkedAt": "2026-12-29T23:49:20.391Z",
+  "checkedAt": "2026-12-30T12:28:56.596Z",
   "policy": "Official content is rendered from source APIs or official IslamHouse attachments. No religious text is generated, paraphrased or modified by this app.",
+  "monitoring": {
+    "checkCommand": "npm run content:monitor",
+    "releaseCommand": "npm run content:validate",
+    "automaticPublishing": false,
+    "changeDetection": "version, required fields, availability and SHA-256 fingerprints of official metadata, samples and category records"
+  },
   "sources": {
     "quranenc": {
       "endpoint": "https://quranenc.com/api/v1",
@@ -65,5 +71,33 @@
       }
     }
   },
+  "fingerprints": {
+    "quranRowwad": {
+      "version": "1.0.22",
+      "metadata": "7337d2c7b2eb9e9c29ba2952e6b03962ea65b7f3d6cd15f2f3d9d8b241834380",
+      "sample": "c8c24b68e451fefc6bc479f536f39a8eae260ca252cfea2c8536759410229ef4"
+    },
+    "quranYaseer": {
+      "version": "1.0.22",
+      "title": "Al-Yaseer in At-Tafseer",
+      "sample": "bde53670a18140492e6bf64fca83a36b4f79c18dc88073954836281426be8f5a"
+    },
+    "hadeethencCategory": {
+      "english": "db8df75ec45d3ceb46379a398e5f1846e0638f87417b5a963c56f45a19453134",
+      "arabic": "4cf60e0b95db71a2fa4f331c6733f05ec88ff091d91167e222c032aacb93b281",
+      "detailEnglish": "7be2c86adf8ddbdc052963cf3ca1e2d345146ceb193eb3ff88f1dfaaa2e475af",
+      "detailArabic": "444da5794d2fec2e45a2167645ebf362c39154e119b6f0f8bd1ace0016fc96a5"
+    },
+    "islamhouseBooks": {
+      "english": "9c25e59dce0fd9e52b9d8470f93d2295a82e00ad3659f22fafd457978f44d8c1",
+      "arabic": "921faf5f6cdf470383742d983dd76de8b094c9c1b95244530af25a2c6d0b783d"
+    },
+    "prayerTimetable": {
+      "source": "East London Mosque · London Unified",
+      "page": "https://www.eastlondonmosque.org.uk/prayer-times-and-calendar-explained",
+      "rows": "1a4194c68f368b6f856aed2281319c7101ab2ec6b95768e1a758dba6a8bbb89c"
+    }
+  },
+  "changes": [],
   "issues": []
 }

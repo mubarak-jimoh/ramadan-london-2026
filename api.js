@@ -1,9 +1,13 @@
 const CACHE_PREFIX = "ramadan-london:cache:";
+// Bump only after the official content audit has been reviewed and the release baseline is committed.
+// A new namespace makes old localStorage responses unreachable without deleting user preferences.
+export const CONTENT_CACHE_VERSION = "2027-v15";
 const DEFAULT_MAX_AGE = 1000 * 60 * 60 * 24;
+const storageKey = (key) => `${CACHE_PREFIX}${CONTENT_CACHE_VERSION}:${key}`;
 
 function readCache(key, maxAge) {
   try {
-    const raw = localStorage.getItem(`${CACHE_PREFIX}${key}`);
+    const raw = localStorage.getItem(storageKey(key));
     if (!raw) return null;
     const cached = JSON.parse(raw);
     if (Date.now() - cached.savedAt > maxAge) return null;
@@ -15,7 +19,7 @@ function readCache(key, maxAge) {
 
 function writeCache(key, value) {
   try {
-    localStorage.setItem(`${CACHE_PREFIX}${key}`, JSON.stringify({ savedAt: Date.now(), value }));
+    localStorage.setItem(storageKey(key), JSON.stringify({ savedAt: Date.now(), value }));
   } catch {
     // Private browsing or a full storage quota should never block the app.
   }
@@ -46,7 +50,7 @@ export async function fetchJson(url, { cacheKey = url, maxAge = DEFAULT_MAX_AGE,
 
 function readAnyCache(key) {
   try {
-    const raw = localStorage.getItem(`${CACHE_PREFIX}${key}`);
+    const raw = localStorage.getItem(storageKey(key));
     return raw ? JSON.parse(raw).value : null;
   } catch {
     return null;

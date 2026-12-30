@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dailyAyahForDate, formatCountdown, getNextFastMoment, getNextPrayer, localDateKey, ramadanDates, ramadanDayForDate, safePercentage, readingPercentage, PRAYER_METHODS, PRAYER_SOURCES, validRamadanDays } from "../logic.js";
+import { buildIcsCalendar, dailyAyahForDate, formatCountdown, getNextFastMoment, getNextPrayer, localDateKey, ramadanDates, ramadanDayForDate, safePercentage, readingPercentage, PRAYER_METHODS, PRAYER_SOURCES, validRamadanDays } from "../logic.js";
 import { EAST_LONDON_TIMETABLE, EAST_LONDON_SOURCE, eastLondonEntry } from "../data/east-london-2027.js";
 
 test("Ramadan 2027 calendar is provisional and rolls into March", () => {
@@ -77,4 +77,13 @@ test("next prayer rolls to tomorrow after the final prayer", () => {
   assert.equal(next.name, "Fajr");
   assert.equal(next.nextDay, true);
   assert.equal(next.at.toISOString(), "2027-02-09T05:50:00.000Z");
+});
+
+test("calendar export uses London timezone and never invents missing official times", () => {
+  const ics = buildIcsCalendar([{ date: "2027-02-08", timings: { Imsak: "2027-02-08T05:47:00+00:00", Fajr: "2027-02-08T05:47:00+00:00", Maghrib: "2027-02-08T17:05:00+00:00", Isha: "2027-02-08T18:37:00+00:00" } }], { include: { suhoor: true, iftar: true, prayers: true }, now: new Date("2027-01-01T00:00:00Z") });
+  assert.match(ics, /TZID:Europe\/London/);
+  assert.match(ics, /SUMMARY:Suhoor ends/);
+  assert.match(ics, /SUMMARY:Iftar \/ Maghrib/);
+  assert.match(ics, /SUMMARY:Fajr/);
+  assert.doesNotMatch(ics, /SUMMARY:Dhuhr|SUMMARY:Asr/);
 });

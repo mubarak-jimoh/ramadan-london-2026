@@ -1,0 +1,41 @@
+name: Official content monitor
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "codex/**"]
+    paths:
+      - "scripts/validate-content.mjs"
+      - "content-versions.json"
+      - "data/**"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the release baseline
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Monitor official sources
+        id: monitor
+        run: npm run content:monitor
+      - name: Create one actionable alert
+        if: failure() && steps.monitor.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh issue list --state open --search "Official content monitor attention required in:title" --json number --jq 'length' | grep -q '^0$'; then
+            exit 0
+          fi
+          gh issue create \
+            --title "Official content monitor attention required" \
+            --body "The scheduled official-content monitor found a version, content fingerprint, missing-field or availability change. No content was published automatically. Run the release audit, inspect content-versions.json, verify the official source and report source errors to admin@islamhouse.com before updating the baseline. Workflow: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

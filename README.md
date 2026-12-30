@@ -24,6 +24,10 @@ Live site: [ramadanlondon.netlify.app](https://ramadanlondon.netlify.app/)
 - Optional local Suhoor, Iftar and Quran reminders using browser notifications, with an explicit limitation that a closed browser may pause them.
 - Responsive PWA app shell with a service worker for offline access to the interface and locally cached content where available.
 - Install prompt support where the browser exposes `beforeinstallprompt`; all core features remain available without registration.
+- Verified-source timetable selection: calculated AlAdhan methods or the official East London Mosque / London Unified 2027 snapshot. Unverified mosque data is not displayed as official.
+- Local `.ics` calendar export for Suhoor, Iftar and the prayers supplied by the selected source, with `Europe/London` timezone handling and no invented missing times.
+- Review-before-send source issue reporting that opens the official IslamHouse email route only after user confirmation.
+- Dedicated [mosque sharing page](sharing.html) with the existing print-ready poster, QR-linked social assets and copyable, non-endorsement community message.
 
 ## Architecture
 
@@ -57,15 +61,18 @@ Run `npm run content:validate` before each release. It checks the live Rowwad AP
 
 ## Release audit
 
-The latest release gate passed with 19 automated tests, syntax checks, the production build, live official-content validation and promotional-asset validation. Run:
+The latest release gate passed with 20 automated tests, syntax checks, the production build, live official-content validation, the scheduled-monitor comparison and promotional-asset validation. Run:
 
 ```bash
 npm run check
 npm test
 npm run build
 npm run content:validate
+npm run content:monitor
 npm run growth:verify
 ```
+
+The daily GitHub Action at `.github/workflows/content-monitor.yml` detects official version changes, missing fields, unavailable sources and monitored content fingerprints. It creates an owner-visible issue for review but never updates the baseline or deploys automatically.
 
 Browser QA should then verify the rendered application at desktop and mobile widths, including offline mode, language direction, share actions, bookmarks, reader progress and the official PDF fallback.
 

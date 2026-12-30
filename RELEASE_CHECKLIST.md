@@ -9,7 +9,11 @@
 - [ ] Confirm QuranEnc Rowwad English and Al-Yaseer Arabic tafsir versions are current and visible beside every record.
 - [ ] Confirm HadeethEnc category 268 returns English and Arabic records with source attribution, explanation and grade fields where supplied.
 - [ ] Confirm the East London Mosque / London Unified 2027 snapshot still matches the official published page; do not add mosque data without an official source.
-- [ ] Confirm the calendar renders both provisional 29- and 30-day calculated views and clearly disables the unavailable 30-day mosque snapshot.
+- [ ] Confirm the calendar renders both provisional 29- and 30-day calculated views and clearly labels the official mosque source's 29-day coverage.
+- [ ] Run `npm run content:monitor` and inspect any version, fingerprint, missing-field or unavailable-source alert before updating the baseline.
+- [ ] Confirm the `.ics` export uses `Europe/London`, reflects the selected source and omits (rather than invents) unavailable official mosque times.
+- [ ] Confirm the “Report an issue” dialog pre-fills the relevant source/reference/version, supports review, and opens the official email route only after user action.
+- [ ] Confirm `sharing.html` links to the production URL and the existing print-ready poster, WhatsApp and Instagram assets without endorsement claims.
 - [ ] Confirm the provisional Ramadan date notice is still appropriate and update it only after the relevant moon-sighting authority confirms dates.
 - [ ] Report every source issue to `admin@islamhouse.com`; do not silently edit source text.
 
